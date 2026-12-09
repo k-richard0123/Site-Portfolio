@@ -390,7 +390,7 @@ const PROJECTS = [
   en:{t:"SSTV to VGA decoder", s:"An image sent as sound, decoded in real time on an FPGA and shown on a VGA screen.", ctx:"FPGA, VHDL · 2026",
       d:["Four-stage architecture: audio demodulation, control and synchronisation, dual-port video RAM, VGA controller.","State machine that detects the 1200 Hz sync pulses and computes each pixel's address.","320 × 240 image with 8-bit pixels, 17-bit memory address, 100 MHz clock.","Audio input through a Pmod module; the line number is shown on LEDs and the 7-segment display."]},
   tags:["VHDL","Xilinx Vivado","Nexys 4","FSM","VGA"]},
- {id:"uv", art:"uv", status:"wip",
+ {id:"uv", art:"uv", status:null,
   fr:{t:"Indicateur d'indice UV solaire", s:"Un détecteur analogique, sans microcontrôleur, alimenté par un petit panneau solaire, qui affiche l'indice UV sur une barre de 10 LED.", ctx:"Projet d'électronique analogique, ENSEIRB-MATMECA · 2026",
       d:["Photodiode UV-B suivie d'un amplificateur à transimpédance et d'un étage de gain (AOP LMC6482).","Bargraphe LM3914 en mode point, seuils réglés sur l'indice UV réel (indices 2 à 11).","Panneau photovoltaïque et supercondensateur ; un bouton alimente la mesure pendant 5 secondes pour économiser l'énergie.","Schéma et simulation sous Proteus, circuit imprimé réalisé à l'école, budget de 30 € par groupe."]},
   en:{t:"Solar-powered UV index meter", s:"An analog detector with no microcontroller, powered by a small solar panel, that shows the UV index on a 10-LED bar.", ctx:"Analog electronics project, ENSEIRB-MATMECA · 2026",
