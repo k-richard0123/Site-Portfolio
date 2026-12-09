@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Richard, portfolio</title>
+<meta name="description" content="Portfolio de Karl Richard, étudiant ingénieur en électronique à l'ENSEIRB-MATMECA : systèmes embarqués, FPGA, électronique analogique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, professional; a junior engineer who ships real hardware.
+   IDEA: a signal chain, sensor to display, the path every project of his follows.
+   PICTURE: the hero draws that chain as a traced block diagram with a signal travelling along it.
+   COLOUR and TYPE: cool white ground, deep ink, one calm teal; IBM Plex Sans throughout.
+   LAYOUT: single scrolling page, left-aligned 1120px column, projects open in a detail sheet. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfcfd,#0f1519);--panel:light-dark(#ffffff,#162027);--soft:light-dark(#eef3f5,#1b2830);
+  --ink:light-dark(#15212a,#e6edf1);--muted:light-dark(#566570,#9fb0ba);--line:light-dark(#dbe3e8,#2a3a44);
+  --accent:light-dark(#1f6f8b,#6fb6cc);--accent-soft:light-dark(#e3eff3,#1d3540);--warm:light-dark(#b07a2a,#d9a85c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,112px) 0}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:21px;letter-spacing:-.005em}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 40px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font-weight:700;text-decoration:none;font-size:18px;margin-right:auto}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--muted);font-size:15px;padding:8px 10px;border-radius:8px;transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--soft)}
+.lang{font:600 14px "IBM Plex Sans",sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0;display:flex;cursor:pointer;height:36px;overflow:hidden}
+.lang span{padding:0 12px;display:grid;place-items:center;transition:background .3s,color .3s;color:var(--muted)}
+.lang span.on{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){.links{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(40px,5vw,64px)}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);background:var(--accent-soft);padding:7px 14px 7px 12px;border-radius:999px;margin-bottom:28px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.hero h1{font-size:clamp(44px,7.4vw,88px);letter-spacing:-.03em;font-weight:700}
+.hero .role{display:block;font-size:clamp(24px,3.4vw,40px);font-weight:500;color:var(--muted);letter-spacing:-.015em;margin-top:10px}
+.hero p{max-width:60ch;font-size:clamp(17px,1.6vw,19px);margin:26px 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font:500 16px "IBM Plex Sans",sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary{color:light-dark(#fff,#0f1519)}
+.chain{margin-top:clamp(40px,6vw,72px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.4vw,28px)}
+.chain svg{display:block;width:100%;height:auto}
+.chain .v{display:none}
+@media(max-width:640px){.chain .h{display:none}.chain .v{display:block;max-width:300px;margin:0 auto}}
+.chain .trace{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s .3s cubic-bezier(.6,0,.2,1) forwards}
+.chain .blk rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.chain .blk g rect{fill:var(--accent);stroke:none}
+.chain .blk text{fill:var(--ink);font:500 17px "IBM Plex Sans",sans-serif}
+.chain .blk .sub{fill:var(--muted);font-size:13px;font-weight:400}
+.chain .blk{opacity:0;animation:fade .7s forwards}
+.chain .pulse{fill:var(--warm);opacity:0;animation:fade .3s 2.3s forwards}
+.chain .wave{fill:none;stroke:var(--warm);stroke-width:2}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+.caption{color:var(--muted);font-size:14px;margin:14px 4px 0}
+
+/* about */
+.about>div{max-width:900px}.about{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.photo{aspect-ratio:4/5;border-radius:16px;background:var(--soft);border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:16px}
+.photo b{display:block;font-size:56px;color:var(--accent);font-weight:600;line-height:1}
+.about p{margin:0 0 16px;max-width:64ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact strong{display:block;font-size:22px;font-weight:600}
+.fact span{color:var(--muted);font-size:14px}
+@media(max-width:700px){.about{grid-template-columns:1fr}.photo{max-width:200px}.facts{grid-template-columns:1fr}}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 18px 40px -24px color-mix(in srgb,var(--accent) 50%,transparent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.art{background:var(--soft);aspect-ratio:16/8;display:grid;place-items:center;position:relative}
+.art svg{width:78%;height:78%}
+.art .ln{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.art .wm{fill:none;stroke:var(--warm);stroke-width:2.2;stroke-linecap:round}
+.art .fl{fill:var(--accent)}.art .fw{fill:var(--warm)}.art .fs{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.badge{position:absolute;top:14px;left:14px;font-size:13px;font-weight:500;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px;display:flex;align-items:center;gap:6px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--warm)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{margin:0;color:var(--muted);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;background:var(--soft);border-radius:6px;padding:3px 9px;color:var(--ink)}
+.more{color:var(--accent);font-weight:500;font-size:15px}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 34px 40px}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl .when{color:var(--muted);font-size:15px}
+.tl h3{margin:2px 0 4px}
+.tl .where{font-size:16px;color:var(--accent);font-weight:500}
+.tl ul{margin:8px 0 0;padding-left:18px;color:var(--muted);max-width:66ch}
+.tl ul li{padding:0;margin-bottom:4px}.tl ul li::before{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.lead-list{display:grid;gap:12px}
+.lead-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.lead-item h3{font-size:18px;margin-bottom:4px}
+.lead-item p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.skills{grid-template-columns:1fr}}
+.sk{border-top:2px solid var(--accent);padding-top:14px}
+.sk h3{font-size:18px;margin-bottom:10px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sk li{font-size:14.5px;border:1px solid var(--line);border-radius:6px;padding:3px 10px;background:var(--panel)}
+
+/* contact */
+.contact{--c-bg:light-dark(#15212a,#1b2c36);--c-ink:#f4f8fa;background:var(--c-bg);color:var(--c-ink);border-radius:24px;padding:clamp(32px,5vw,64px)}
+.contact h2{color:var(--c-ink)}
+.contact p{color:color-mix(in srgb,var(--c-ink) 75%,transparent);max-width:56ch;margin:0 0 28px}
+.contact .btn{background:transparent;color:var(--c-ink);border-color:color-mix(in srgb,var(--c-ink) 32%,transparent)}
+.contact .btn:hover{border-color:var(--c-ink)}
+.contact .btn.primary,.contact .btn.primary:hover{background:#f4f8fa;color:#15212a;border-color:#f4f8fa}
+.mail{margin-top:18px;font-size:15px;color:color-mix(in srgb,var(--c-ink) 75%,transparent);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.copy{font:500 14px "IBM Plex Sans",sans-serif;background:none;border:0;color:#8fd0e3;cursor:pointer;padding:10px 4px;text-decoration:underline;text-underline-offset:3px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
+
+/* dialog */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:20px;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 40px);box-shadow:0 30px 80px -30px rgba(10,25,35,.45);opacity:0;transform:translateY(18px) scale(.985);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1),overlay .45s allow-discrete,display .45s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(18px) scale(.985)}}
+dialog::backdrop{background:rgba(12,22,30,0);backdrop-filter:blur(0);transition:all .4s allow-discrete}
+dialog[open]::backdrop{background:rgba(12,22,30,.42);backdrop-filter:blur(3px)}
+@starting-style{dialog[open]::backdrop{background:rgba(12,22,30,0)}}
+.dlg-art{aspect-ratio:16/6}
+.dlg-body{padding:24px clamp(20px,4vw,36px) 32px}
+.dlg-body h2{font-size:clamp(26px,3.4vw,34px)}
+.ctx{color:var(--muted);font-size:15px;margin:0 0 18px}
+.dlg-body ul{padding-left:20px;margin:0 0 20px}
+.dlg-body li{margin-bottom:8px}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+
+/* hero portrait */
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(28px,5vw,72px);align-items:center}
+.me{margin:0;position:relative;opacity:0;transform:translateY(16px) scale(.98);animation:me 1.1s .25s cubic-bezier(.2,.7,.2,1) forwards}
+.me img{display:block;width:100%;height:auto;aspect-ratio:350/439;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -34px rgba(15,35,50,.55)}
+.me::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1.5px solid var(--accent);border-radius:22px;opacity:.45;z-index:-1}
+@keyframes me{to{opacity:1;transform:none}}
+@media(max-width:760px){.hero-top{grid-template-columns:1fr}.me{max-width:220px;order:-1}.me::before{inset:12px -12px -12px 12px}}
+
+/* photo bands */
+.pband{position:relative;height:clamp(300px,42vw,500px);overflow:hidden;display:flex;align-items:flex-end;isolation:isolate}
+.pband.tall{height:clamp(340px,52vw,640px)}
+.pband img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;will-change:transform}
+.pband::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,30,0) 35%,rgba(10,22,30,.72))}
+.pcap{width:100%;padding-bottom:clamp(24px,4vw,48px)}
+.pcap p{margin:0;color:#fff;font-size:clamp(20px,2.6vw,30px);font-weight:500;letter-spacing:-.01em;max-width:30ch;line-height:1.25;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.where a{text-decoration:none;display:inline-flex;align-items:center;min-height:32px}.where a span{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-underline-offset:3px;transition:text-decoration-color .25s}.where a:hover span{text-decoration-color:var(--accent)}
+.where .ext{width:13px;height:13px;margin-left:6px;opacity:.7;transition:transform .25s}.where a:hover .ext{transform:translate(2px,-2px)}
+.where .logo{width:auto;height:22px;max-width:70px;border-radius:5px;vertical-align:-5px;margin-right:8px}
+.tl .gal{margin-top:14px}
+.gal>.ph{flex:0 0 auto;width:min-content;max-width:90%}
+.gal .ph img{height:clamp(180px,24vw,240px);width:auto;max-width:none;aspect-ratio:auto;object-fit:contain}
+.dlg-body .gal .ph img{height:clamp(200px,30vw,300px)}
+
+/* hobbies */
+.h-small{font-size:clamp(24px,2.6vw,30px);margin-bottom:20px}
+.hob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(max-width:820px){.hob{grid-template-columns:1fr}}
+.hcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:92px minmax(0,1fr);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.hcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.hcard .art{aspect-ratio:auto;min-height:100%}
+.hcard .art svg{width:100%;height:100%}
+.hcard .body{padding:12px 14px;gap:4px}
+.hcard h3{font-size:16px}
+.hcard .body p{font-size:14.5px;line-height:1.45}
+.races{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.races li{font-size:12.5px;padding:2px 8px;background:var(--soft);border-radius:6px}
+.art .area{fill:var(--accent);opacity:.08}
+.prof{stroke-dasharray:420;stroke-dashoffset:420}.in .prof{animation:drawp 2s .2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes drawp{to{stroke-dashoffset:0}}
+.shot{stroke-dasharray:6 6;stroke-dashoffset:300;opacity:0}.in .shot{animation:shot 1.6s .3s ease-out forwards}
+@keyframes shot{to{stroke-dashoffset:0;opacity:1}}
+.ball{transform-origin:center}.hcard:hover .ball{animation:tee .5s}
+@keyframes tee{50%{transform:translateY(-4px)}}
+.bounce{animation:bounce 1.1s cubic-bezier(.5,0,.5,1) infinite alternate}
+@keyframes bounce{0%{transform:translateY(0)}100%{transform:translateY(56px)}}
+.shadow{fill:var(--ink);opacity:.12;transform-origin:center;animation:shadow 1.1s cubic-bezier(.5,0,.5,1) infinite alternate}
+@keyframes shadow{0%{transform:scaleX(.55);opacity:.06}100%{transform:scaleX(1);opacity:.16}}
+
+/* photos */
+.slot{margin:0;border:1.5px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent-soft) 60%,transparent);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;aspect-ratio:4/3}
+.slot svg{width:28px;height:28px}.slot figcaption{font-size:13.5px;color:var(--muted);max-width:28ch;line-height:1.4}
+.ph{margin:0}.ph img{border-radius:12px;background:var(--soft)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.03)}
+.ph figcaption{font-size:13.5px;color:var(--muted);padding:8px 2px 0}
+.side{margin-top:14px;max-width:340px}.side.slot{aspect-ratio:16/7}
+.lead-item .side{margin:0 0 12px;max-width:none}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 20px;padding-bottom:6px}
+.gal>*{flex:0 0 min(78%,320px);scroll-snap-align:start}
+.art img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art img.cover{transform:scale(1.04)}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.photo:has(img){border:0;padding:0}
+
+/* animated illustrations */
+.art svg *{transform-box:fill-box}
+.flow{stroke-dasharray:10 6;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.blink{animation:blink 1.4s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.15}}
+.px{opacity:0}.in .px{animation:px .5s var(--d) forwards}
+@keyframes px{to{opacity:var(--o)}}
+.bar{opacity:var(--o);transform-origin:bottom;transform:scaleY(0)}.in .bar{animation:grow .6s var(--d) cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes grow{to{transform:scaleY(1)}}
+.rays{transform-origin:center;animation:spin 18s linear infinite}
+.card:hover .rays{animation-duration:5s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plant{transform-origin:bottom center;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-4deg)}}
+.chip{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.6}}
+.pin{opacity:0;transform:translateY(-14px)}.in .pin{animation:drop .6s var(--d) cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes drop{to{opacity:1;transform:none}}
+.route{stroke-dasharray:4 5;opacity:.7;animation:dash 2.4s linear infinite}
+.card:hover .flow{animation-duration:.7s}
+
+/* hero name, progress, timeline */
+.name span{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .8s var(--d) cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero .role{opacity:0;animation:fade .8s .35s forwards}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.tl::after{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--accent);transform-origin:top;transform:scaleY(var(--k,0))}
+.tl>li::before{z-index:1;transition:background .4s,box-shadow .4s}
+.tl>li.lit::before{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.sk li{opacity:0;transform:translateY(6px);transition:opacity .5s var(--d),transform .5s var(--d)}
+.sk.in li{opacity:1;transform:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+main{transition:opacity .25s}
+main.swap{opacity:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.rv,.sk li{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="top"><div class="prog" id="prog"></div><div class="wrap nav">
+  <a class="brand" href="#accueil">Karl Richard</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#apropos" data-t="nav_about"></a><a href="#projets" data-t="nav_projects"></a><a href="#parcours" data-t="nav_path"></a><a href="#competences" data-t="nav_skills"></a><a href="#loisirs" data-t="nav_hobbies"></a><a href="#contact" data-t="nav_contact"></a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Changer de langue / Switch language"><span data-l="fr">FR</span><span data-l="en">EN</span></button>
+</div></header>
+
+<main id="main">
+<section class="hero wrap" id="accueil">
+  <div class="hero-top"><div>
+  <div class="status"><i></i><span data-t="status"></span></div>
+  <h1><span class="name" aria-label="Karl Richard"><span style="--d:0ms" aria-hidden="true">K</span><span style="--d:55ms" aria-hidden="true">a</span><span style="--d:110ms" aria-hidden="true">r</span><span style="--d:165ms" aria-hidden="true">l</span><span style="--d:220ms" aria-hidden="true">&nbsp;</span><span style="--d:275ms" aria-hidden="true">R</span><span style="--d:330ms" aria-hidden="true">i</span><span style="--d:385ms" aria-hidden="true">c</span><span style="--d:440ms" aria-hidden="true">h</span><span style="--d:495ms" aria-hidden="true">a</span><span style="--d:550ms" aria-hidden="true">r</span><span style="--d:605ms" aria-hidden="true">d</span></span><span class="role" data-t="role"></span></h1>
+  <p data-t="intro"></p>
+  <div class="cta"><a class="btn primary" href="#projets" data-t="cta_projects"></a><a class="btn" href="#contact" data-t="cta_contact"></a></div>
+  </div>
+  <figure class="me"><img src="img/karl.jpg" alt="Portrait de Karl Richard" width="350" height="439"></figure></div>
+
+  <div class="chain" aria-hidden="true">
+    <svg class="h" viewBox="0 0 1000 170">
+      <path class="wave" d="M8 85 q10 -30 20 0 t20 0 t20 0 t20 0"/>
+      <path class="trace" id="tr" d="M92 85 H168 M330 85 H410 M572 85 H652 M814 85 H900"/>
+      <circle class="pulse" r="5"><animateMotion dur="3.4s" begin="2.4s" repeatCount="indefinite" path="M92 85 H900" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>
+      <g class="blk" style="animation-delay:.3s"><rect x="100" y="45" width="68" height="80" rx="10"/><circle cx="134" cy="85" r="14" style="fill:none;stroke:var(--accent);stroke-width:2"/></g>
+      <g class="blk" style="animation-delay:.6s"><rect x="168" y="40" width="162" height="90" rx="12"/><text x="249" y="80" text-anchor="middle" data-t="c1"></text><text class="sub" x="249" y="102" text-anchor="middle" data-t="c1s"></text></g>
+      <g class="blk" style="animation-delay:.9s"><rect x="410" y="40" width="162" height="90" rx="12"/><text x="491" y="80" text-anchor="middle" data-t="c2"></text><text class="sub" x="491" y="102" text-anchor="middle" data-t="c2s"></text></g>
+      <g class="blk" style="animation-delay:1.2s"><rect x="652" y="40" width="162" height="90" rx="12"/><text x="733" y="80" text-anchor="middle" data-t="c3"></text><text class="sub" x="733" y="102" text-anchor="middle" data-t="c3s"></text></g>
+      <g class="blk" style="animation-delay:1.5s"><rect x="900" y="45" width="92" height="80" rx="10"/><g style="fill:var(--accent)"><rect x="916" y="98" width="12" height="10"/><rect x="932" y="88" width="12" height="20"/><rect x="948" y="78" width="12" height="30"/><rect x="964" y="66" width="12" height="42" style="fill:var(--warm)"/></g></g>
+      
+    </svg>
+    <svg class="v" viewBox="0 0 300 470">
+      <path class="trace" d="M150 0 V470"/>
+      <circle class="pulse" r="5"><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M150 0 V470"/></circle>
+      <g class="blk" style="animation-delay:.3s"><rect x="40" y="20" width="220" height="80" rx="12"/><text x="150" y="56" text-anchor="middle" data-t="c1"></text><text class="sub" x="150" y="78" text-anchor="middle" data-t="c1s"></text></g>
+      <g class="blk" style="animation-delay:.6s"><rect x="40" y="140" width="220" height="80" rx="12"/><text x="150" y="176" text-anchor="middle" data-t="c2"></text><text class="sub" x="150" y="198" text-anchor="middle" data-t="c2s"></text></g>
+      <g class="blk" style="animation-delay:.9s"><rect x="40" y="260" width="220" height="80" rx="12"/><text x="150" y="296" text-anchor="middle" data-t="c3"></text><text class="sub" x="150" y="318" text-anchor="middle" data-t="c3s"></text></g>
+      <g class="blk" style="animation-delay:1.2s"><rect x="90" y="380" width="120" height="64" rx="10"/><g style="fill:var(--accent)"><rect x="110" y="424" width="14" height="10"/><rect x="130" y="414" width="14" height="20"/><rect x="150" y="404" width="14" height="30"/><rect x="170" y="394" width="14" height="40" style="fill:var(--warm)"/></g></g>
+      
+    </svg>
+  </div>
+  <p class="caption" data-t="caption"></p>
+</section>
+
+<section class="band" id="apropos" style="padding-top:clamp(24px,4vw,48px);padding-bottom:0"><div class="wrap about">
+  <div class="rv"><h2 data-t="about_title"></h2><div id="about"></div>
+    <div class="facts" id="facts"></div></div>
+</div></section>
+
+<section class="band" id="projets"><div class="wrap">
+  <h2 class="rv" data-t="projects_title"></h2>
+  <p class="lede rv" data-t="projects_lede"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="pband" aria-label="ENSEIRB-MATMECA"><img src="img/enseirb.jpg" alt="Le bâtiment de l'ENSEIRB-MATMECA à Talence" loading="lazy"><div class="pcap wrap"><p class="rv" data-t="band1"></p></div></section>
+
+<section class="band" id="parcours" style="background:var(--soft)"><div class="wrap split">
+  <div><h2 class="rv" data-t="path_title"></h2><p class="lede rv" data-t="path_lede"></p><ol class="tl" id="tl"></ol></div>
+  <div><h2 class="rv" data-t="lead_title"></h2><p class="lede rv" data-t="lead_lede"></p><div class="lead-list" id="lead"></div></div>
+</div></section>
+
+<section class="pband tall" aria-label="BDE"><img src="img/bde.jpg" alt="L'équipe du BDE ENSEIRB-MATMECA 2026 – 2027" loading="lazy" style="object-position:50% 40%"><div class="pcap wrap"><p class="rv" data-t="band2"></p></div></section>
+
+<section class="band" id="competences"><div class="wrap">
+  <h2 class="rv" data-t="skills_title"></h2>
+  <p class="lede rv" data-t="skills_lede"></p>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<section class="band" id="loisirs" style="padding-top:0;padding-bottom:clamp(40px,5vw,64px)"><div class="wrap">
+  <h2 class="rv h-small" data-t="hobbies_title"></h2>
+  <div class="hob" id="hob"></div>
+</div></section>
+
+
+<section class="band" id="contact" style="padding-top:0"><div class="wrap">
+  <div class="contact rv">
+    <h2 data-t="contact_title"></h2>
+    <p data-t="contact_text"></p>
+    <div class="cta" id="links"></div>
+    <p class="mail" data-t="mail_note"></p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap" data-t="footer"></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <button class="close" id="close" type="button" aria-label="Fermer">×</button>
+  <div id="dlg-content"></div>
+</dialog>
+
+<script>
+{
+/* ============ CONTENU : c'est ici qu'on ajoute un projet ou une expérience ============ */
+const LINKS = { email:"karlrichard0123@gmail.com", linkedin:"https://www.linkedin.com/in/karl-richard-649626336/", github:"https://github.com/k-richard0123", cv_fr:"cv/CV_Karl_Richard_FR.pdf", cv_en:"cv/CV_Karl_Richard_EN.pdf" };
+/* Photos : déposer les fichiers dans img/ puis remplir les chemins. SHOW_SLOTS=false avant la mise en ligne. */
+const SHOW_SLOTS = false;
+const PORTRAIT = "img/karl.jpg";
+const PHOTOS = {                /* ex. sstv:[{src:"img/sstv-1.jpg", fr:"La carte Nexys 4 reliée à l'écran", en:"The Nexys 4 board wired to the screen"}] */
+  sstv:[], uv:[], esp32:[],
+  enseirb:[{src:"img/enseirb-schema.jpg",fr:"Schéma sous Proteus d'un amplificateur : AOP TL071 suivi d'un étage push-pull à MOSFET (mars 2026)",en:"Proteus schematic of an amplifier: TL071 op-amp driving a MOSFET push-pull stage (March 2026)"},{src:"img/enseirb-pcb.jpg",fr:"Le routage du circuit imprimé correspondant, sous Proteus",en:"Routing the matching PCB in Proteus"}],
+  tipe:[{src:"img/tipe-montage.jpg",fr:"Le montage final : haut-parleur et cylindre vibrant, stroboscope et lentilles de projection",en:"The final setup: loudspeaker and vibrating cylinder, strobe and projection lenses"},{src:"img/tipe-bulle.jpg",fr:"Une bulle d'air qui coule dans le glycérol coloré en bleu",en:"An air bubble sinking in blue-dyed glycerol"}],
+  map:[{src:"img/carte.jpg",fr:"La carte en ligne : regroupement des élèves par ville et filtres à droite",en:"The live map: students grouped by city, filters on the right"}],
+  vuf:[{src:"img/vuf-carte.jpg",fr:"La carte STM32 qui pilote les vélos : bus CAN, freinage, éclairage et clignotants",en:"The STM32 board that controls the bikes: CAN bus, brakes, lights and indicators"},{src:"img/vuf-atelier.jpg",fr:"Un châssis de vélo cargo en cours de montage, à l'atelier",en:"A cargo bike chassis being assembled in the workshop"},{src:"img/vuf-kitting.jpg",fr:"Un kit de moyeux et de pignons préparé au poste de kitting",en:"A hub and sprocket kit prepared at the kitting station"}]
+};
+const WANT = {
+  sstv:{fr:["La carte Nexys 4 reliée à l'écran, avec une image décodée affichée","Une capture de Vivado ou d'une simulation (chronogrammes)","Le schéma de l'architecture en 4 étages"],en:["The Nexys 4 board wired to the screen, showing a decoded image","A Vivado or simulation screenshot (waveforms)","The 4-stage architecture diagram"]},
+  uv:{fr:["Le circuit monté ou le PCB, LED allumées","La capture du schéma Proteus","Toi en train de mesurer dehors, face au soleil"],en:["The assembled circuit or PCB, LEDs on","The Proteus schematic screenshot","You measuring outdoors, facing the sun"]},
+  esp32:{fr:["Le montage ESP32 et les capteurs sur la table","Le boîtier installé dans le jardin","Un graphique des mesures enregistrées"],en:["The ESP32 and sensors on the bench","The enclosure installed in the garden","A chart of the logged measurements"]},
+  map:{fr:["Une capture de la carte avec les filtres ouverts","Une capture sur téléphone"],en:["A screenshot of the map with the filters open","A phone screenshot"]},
+  vuf:{fr:["Toi à l'atelier ou un vélo cargo VUF que tu as monté"],en:["You in the workshop, or a VUF cargo bike you assembled"]},
+  bde:{fr:["Une photo de l'équipe du BDE ou d'un événement que tu as organisé"],en:["A photo of the BDE team or an event you organised"]}
+};
+
+const ART = {
+  sstv:`<svg viewBox="0 0 300 130"><path class="wm flow" d="M10 65 q12 -40 24 0 t24 0 t24 0 t24 0"/><path class="ln" d="M110 65 H140"/><rect class="fs" x="140" y="35" width="56" height="60" rx="8"/><path class="ln" d="M152 50 h32 M152 65 h32 M152 80 h32"/><circle class="fl blink" cx="186" cy="88" r="2.5"/><path class="ln" d="M196 65 H222"/><rect class="fs" x="222" y="22" width="70" height="86" rx="6"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect class="px ${(r+c)%3?'fl':'fw'}" style="--d:${(r*4+c)*70}ms;--o:${(.35+((r*4+c)%5)/7).toFixed(2)}" x="${231+c*13}" y="${32+r*17}" width="11" height="15"/>`).join('')).join('')}</svg>`,
+  uv:`<svg viewBox="0 0 300 130"><g class="sun"><circle class="fw" cx="44" cy="44" r="18"/><g class="rays">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path class="wm" d="M${(44+26*Math.cos(r)).toFixed(1)} ${(44+26*Math.sin(r)).toFixed(1)} L${(44+34*Math.cos(r)).toFixed(1)} ${(44+34*Math.sin(r)).toFixed(1)}"/>`}).join('')}</g></g><path class="ln" d="M70 70 L104 92 H130"/><circle class="fw photon" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M70 70 L104 92 H130"/></circle><rect class="fs" x="130" y="76" width="38" height="32" rx="6"/><path class="ln" d="M168 92 H186"/>${Array.from({length:10},(_,i)=>`<rect class="bar ${i==6?'fw':'fl'}" style="--d:${i*80}ms;--o:${i<=6?1:.22}" x="${188+i*10.5}" y="${108-(i+1)*7.5}" width="8" height="${(i+1)*7.5}" rx="2"/>`).join('')}</svg>`,
+  esp32:`<svg viewBox="0 0 300 130"><path class="wm" d="M20 110 H280"/><g class="plant"><path class="ln" d="M70 110 V70 M70 84 q-22 -6 -26 -28 q22 2 26 24 M70 76 q18 -10 22 -30 q-20 4 -22 26"/></g><path class="ln" d="M120 110 V80 M132 110 V80"/><rect class="fs" x="112" y="52" width="28" height="30" rx="4"/><path class="ln" d="M140 66 H178"/><circle class="fw" r="3"><animateMotion dur="1.8s" repeatCount="indefinite" path="M140 66 H178"/></circle><rect class="fs" x="178" y="40" width="64" height="52" rx="6"/><rect class="fl chip" x="194" y="54" width="32" height="24" rx="3"/>${[0,1,2,3].map(i=>`<path class="ln" d="M${188+i*14} 40 v-8 M${188+i*14} 92 v8"/>`).join('')}<circle class="fw blink" cx="234" cy="47" r="2.5"/></svg>`,
+  map:`<svg viewBox="0 0 300 130"><path class="fs" d="M30 30 L100 18 L190 34 L270 20 V104 L190 118 L100 102 L30 114 Z"/><path class="ln" d="M100 18 V102 M190 34 V118" opacity=".35"/><path class="wm route" d="M70 62 Q100 40 132 52 T222 58"/>${[[70,62,1],[132,52,0],[160,82,0],[222,58,1],[248,90,0]].map(([x,y,w],k)=>`<g class="pin" style="--d:${k*120}ms"><path class="${w?'fw':'fl'}" d="M${x} ${y} c-9 -10 -9 -22 0 -22 s9 12 0 22z"/><circle cx="${x}" cy="${y-14}" r="3" style="fill:var(--panel)"/></g>`).join('')}</svg>`
+};
+
+const PROJECTS = [
+ {id:"sstv", art:"sstv", status:null,
+  fr:{t:"Décodeur SSTV vers VGA", s:"Une image transmise sous forme de son, décodée en temps réel sur FPGA puis affichée sur un écran VGA.", ctx:"FPGA, VHDL · 2026",
+      d:["Architecture en quatre étages : démodulation audio, contrôle et synchronisation, mémoire vidéo dual-port, contrôleur VGA.","Machine à états qui détecte les tops de synchronisation à 1200 Hz et calcule l'adresse de chaque pixel.","Image de 320 × 240 pixels codés sur 8 bits, adresse mémoire sur 17 bits, horloge à 100 MHz.","Entrée audio par un module Pmod ; le numéro de ligne s'affiche sur les LED et l'afficheur 7 segments."]},
+  en:{t:"SSTV to VGA decoder", s:"An image sent as sound, decoded in real time on an FPGA and shown on a VGA screen.", ctx:"FPGA, VHDL · 2026",
+      d:["Four-stage architecture: audio demodulation, control and synchronisation, dual-port video RAM, VGA controller.","State machine that detects the 1200 Hz sync pulses and computes each pixel's address.","320 × 240 image with 8-bit pixels, 17-bit memory address, 100 MHz clock.","Audio input through a Pmod module; the line number is shown on LEDs and the 7-segment display."]},
+  tags:["VHDL","Xilinx Vivado","Nexys 4","FSM","VGA"]},
+ {id:"uv", art:"uv", status:"wip",
+  fr:{t:"Indicateur d'indice UV solaire", s:"Un détecteur analogique, sans microcontrôleur, alimenté par un petit panneau solaire, qui affiche l'indice UV sur une barre de 10 LED.", ctx:"Projet d'électronique analogique, ENSEIRB-MATMECA · 2026",
+      d:["Photodiode UV-B suivie d'un amplificateur à transimpédance et d'un étage de gain (AOP LMC6482).","Bargraphe LM3914 en mode point, seuils réglés sur l'indice UV réel (indices 2 à 11).","Panneau photovoltaïque et supercondensateur ; un bouton alimente la mesure pendant 5 secondes pour économiser l'énergie.","Schéma et simulation sous Proteus, circuit imprimé réalisé à l'école, budget de 30 € par groupe."]},
+  en:{t:"Solar-powered UV index meter", s:"An analog detector with no microcontroller, powered by a small solar panel, that shows the UV index on a 10-LED bar.", ctx:"Analog electronics project, ENSEIRB-MATMECA · 2026",
+      d:["UV-B photodiode followed by a transimpedance amplifier and a gain stage (LMC6482 op-amp).","LM3914 bar graph in dot mode, thresholds set to the real-world UV index (2 to 11).","Solar panel and supercapacitor; a push button powers the measurement for 5 seconds to save energy.","Schematic and simulation in Proteus, PCB made at school, €30 budget per group."]},
+  tags:["Analogique","Proteus","AOP","LM3914","PCB"], tagsEn:["Analog","Proteus","Op-amps","LM3914","PCB"]},
+ {id:"esp32", art:"esp32", status:"wip",
+  fr:{t:"Station de mesure pour le jardin", s:"Un enregistreur basse consommation sur ESP32 qui suit l'humidité du sol et l'environnement, conçu pour rester dehors.", ctx:"Projet personnel · 2026",
+      d:["Capteur capacitif d'humidité du sol et capteur de température et d'humidité de l'air (SHT31).","Horloge temps réel DS3231 et enregistrement des mesures sur carte microSD.","Alimentation sur batterie rechargeable (TP4056), boîtier étanche IP65 avec presse-étoupes.","Firmware en C++ sous PlatformIO, budget matériel de 25 à 40 €."]},
+  en:{t:"Garden monitoring station", s:"A low-power ESP32 data logger that tracks soil moisture and the environment, built to live outdoors.", ctx:"Personal project · 2026",
+      d:["Capacitive soil-moisture sensor and air temperature and humidity sensor (SHT31).","DS3231 real-time clock and data logging to a microSD card.","Rechargeable battery (TP4056), IP65 waterproof enclosure with cable glands.","C++ firmware with PlatformIO, hardware budget of €25 to €40."]},
+  tags:["ESP32","C++","PlatformIO","Basse consommation","Capteurs"], tagsEn:["ESP32","C++","PlatformIO","Low power","Sensors"]},
+ {id:"map", art:"map", status:null,
+  fr:{t:"Carte interactive des anciens élèves", s:"Une carte web pour retrouver les anciens élèves de Fénelon Sainte-Marie par ville, école, filière et promotion.", ctx:"Projet web personnel · 2026",
+      d:["Carte Leaflet en HTML et JavaScript, publiée sur GitHub Pages.","Filtres par promotion, ville, établissement et filière.","Données saisies dans Google Sheets puis converties en JSON pour mettre la carte à jour."]},
+  en:{t:"Interactive alumni map", s:"A web map to find Fénelon Sainte-Marie alumni by city, school, field and class year.", ctx:"Personal web project · 2026",
+      d:["Leaflet map in HTML and JavaScript, hosted on GitHub Pages.","Filters by class year, city, school and field.","Data entered in Google Sheets, then converted to JSON to update the map."]},
+  tags:["JavaScript","Leaflet","GitHub Pages","JSON"]}
+];
+
+const PATH = [
+ {url:"https://enseirb-matmeca.bordeaux-inp.fr/fr",img:"enseirb",logo:"img/enseirb-logo.jpg",when:{fr:"2025 – 2028",en:"2025 – 2028"}, fr:{t:"Cycle ingénieur, filière Électronique",w:"ENSEIRB-MATMECA, Bordeaux INP",d:["Électronique numérique et analogique, circuits intégrés, systèmes embarqués, traitement du signal, automatique.","Diplôme d'ingénieur attendu en 2028."]}, en:{t:"Engineering degree, Electronics track",w:"ENSEIRB-MATMECA, Bordeaux INP",d:["Digital and analog electronics, integrated circuits, embedded systems, signal processing, control.","Master's-level engineering degree expected in 2028."]}},
+ {url:"https://vufbikes.com",img:"vuf",logo:"img/vuf-logo.jpg",when:{fr:"Juin – juillet 2026",en:"June – July 2026"}, fr:{t:"Stage en production et R&D",w:"VUF, vélos cargo, Pessac",d:["Passage par le kitting, le montage et la R&D, pour suivre un vélo cargo haut de gamme de la conception au produit fini.","Câblage électrique, contrôles au multimètre et essais.","Étude des systèmes électroniques qui pilotent les vélos."]}, en:{t:"Production and R&D internship",w:"VUF, cargo bikes, Pessac",d:["Rotated through kitting, assembly and R&D to see how a high-end cargo bike goes from design to the finished product.","Electrical wiring, multimeter checks and testing.","Studied the electronic systems that control the bikes."]}},
+ {url:"https://www.fenelonsaintemarie.org",img:"tipe",logo:"img/fenelon-logo.jpg",when:{fr:"2023 – 2025",en:"2023 – 2025"}, fr:{t:"Classes préparatoires PCSI puis PC",w:"Lycée Fénelon Sainte-Marie, Paris",d:["Mathématiques, physique, chimie et informatique, environ 60 heures de travail par semaine.","TIPE en binôme : faire couler une bulle d'air et « léviter » une couche de glycérol au-dessus d'un coussin d'air, en faisant vibrer le récipient.","J'ai conçu la fixation légère des cylindres sur le haut-parleur, et la mesure de la fréquence et de l'amplitude par stroboscope et projection optique.","Nous avons échangé avec des chercheurs de l'ESPCI pour reproduire leur expérience à notre échelle."]}, en:{t:"Preparatory classes, PCSI then PC",w:"Lycée Fénelon Sainte-Marie, Paris",d:["Intensive maths, physics, chemistry and computer science, about 60 hours of work a week.","Research project (TIPE) in a pair: making an air bubble sink and a glycerol layer \"levitate\" above an air cushion by vibrating the container.","I designed the lightweight mount holding the cylinders on the loudspeaker, and the strobe-and-projection setup to measure frequency and amplitude.","We exchanged with ESPCI researchers to reproduce their experiment at our scale."]}}
+];
+
+const LEAD = [
+ {fr:["Président du BDE ENSEIRB-MATMECA","Je dirige une association de 30 membres (2026 – 2027) : événements, budget, partenariats extérieurs et relations avec l'administration."],en:["President of the ENSEIRB-MATMECA student union","I lead a 30-member student association (2026 – 2027): events, budget, external partnerships and relations with the school."]},
+ {fr:["HarvardX, Exercising Leadership","Cours en ligne d'Harvard sur edX consacré au leadership adaptatif."],en:["HarvardX, Exercising Leadership","Harvard online course on edX about adaptive leadership."]},
+ {fr:["Cours particuliers de maths et de sciences","Depuis 2025, je fais cours à des lycéens en maths, physique et chimie avec Complétude, en adaptant chaque séance à l'élève."],en:["Maths and science tutoring","Since 2025, I have tutored high-school students in maths, physics and chemistry with Complétude, adapting each lesson to the student."]},
+ {fr:["Improvisation théâtrale","M'a appris à prendre la parole et à réagir vite en groupe."],en:["Improv theatre","Taught me to speak up and react quickly in a group."]}
+];
+
+const HOBBY_ART = {
+  run:`<svg viewBox="0 20 300 96" preserveAspectRatio="xMidYMid meet"><path class="ln prof" d="M10 100 L40 88 L62 92 L90 60 L112 70 L140 34 L164 52 L188 40 L214 72 L240 58 L266 84 L290 78"/><path d="M10 100 L40 88 L62 92 L90 60 L112 70 L140 34 L164 52 L188 40 L214 72 L240 58 L266 84 L290 78 V112 H10Z" class="area"/><circle class="fw" r="5"><animateMotion dur="6s" repeatCount="indefinite" path="M10 100 L40 88 L62 92 L90 60 L112 70 L140 34 L164 52 L188 40 L214 72 L240 58 L266 84 L290 78"/></circle></svg>`,
+  golf:`<svg viewBox="20 10 270 100" preserveAspectRatio="xMidYMid meet"><path class="wm" d="M10 104 H290"/><path class="ln shot" d="M40 102 Q140 -20 236 100"/><path class="ln" d="M246 104 V40"/><path class="fw" d="M246 40 l26 9 l-26 9z"/><circle class="fs ball" cx="40" cy="98" r="5"/></svg>`,
+  basket:`<svg viewBox="70 0 220 120" preserveAspectRatio="xMidYMid meet"><path class="wm" d="M20 112 H280"/><path class="ln" d="M226 26 h40 M232 26 l6 22 h16 l6 -22"/><path class="ln" d="M270 8 V112" opacity=".4"/><g class="bounce"><circle cx="110" cy="40" r="16" class="fw"/><path d="M94 40 h32 M110 24 v32 M98 29 q12 11 0 22 M122 29 q-12 11 0 22" fill="none" stroke="var(--panel)" stroke-width="1.6"/></g><ellipse class="shadow" cx="110" cy="112" rx="16" ry="3"/></svg>`
+};
+const HOBBIES = [
+ {art:"run", fr:{t:"Course et trail",p:"Route et trail, sorties longues avec du dénivelé.",l:["Trail des Arts de Cluny","Semi-marathon de Bordeaux","Trail de Bouliac, 32 km"]},
+  en:{t:"Running and trail",p:"Road and trail running, long runs with elevation.",l:["Trail des Arts de Cluny","Bordeaux half marathon","Trail de Bouliac, 32 km"]}},
+ {art:"golf", fr:{t:"Golf",p:"Plus de 10 ans de pratique : patience, concentration et précision.",l:[]},
+  en:{t:"Golf",p:"More than 10 years of play: patience, focus and precision.",l:[]}},
+ {art:"basket", fr:{t:"Basket",p:"Plus de 8 ans en équipe : communication et jeu collectif.",l:[]},
+  en:{t:"Basketball",p:"More than 8 years on a team: communication and team play.",l:[]}}
+];
+const SKILLS = [
+ {fr:"Électronique numérique et FPGA",en:"Digital electronics and FPGA",i:["VHDL","Xilinx Vivado","Nexys 4","Machines à états|State machines"]},
+ {fr:"Systèmes embarqués et logiciel",en:"Embedded systems and software",i:["C","C++","Python","ESP32","PlatformIO","Sockets POSIX|POSIX sockets","Linux","Git / GitHub"]},
+ {fr:"Électronique analogique",en:"Analog electronics",i:["Proteus","Amplificateurs opérationnels|Op-amps","Conception de PCB|PCB design","Mesure et instrumentation|Measurement"]},
+ {fr:"Traitement du signal",en:"Signal processing",i:["MATLAB / Octave","FFT","Filtres RIF et RII|FIR and IIR filters"]},
+ {fr:"Web",en:"Web",i:["HTML / CSS","JavaScript","Leaflet"]},
+ {fr:"Langues",en:"Languages",i:["Français : langue maternelle|French: native","Anglais : bilingue|English: bilingual","Espagnol : intermédiaire, plusieurs années de cours, toujours en cours|Spanish: intermediate, several years of classes, still ongoing"]}
+];
+
+const T = {
+ fr:{nav_projects:"Projets",nav_path:"Parcours",nav_skills:"Compétences",nav_about:"À propos",nav_contact:"Contact",
+  status:"Je cherche un stage de 3 mois, de mi-mai à mi-août 2027",role:"Étudiant ingénieur en électronique",
+  intro:"Je conçois des systèmes embarqués et du matériel numérique et analogique, du capteur jusqu'à l'affichage. En 2e année à l'ENSEIRB-MATMECA (Bordeaux INP), bilingue français-anglais.",
+  cta_projects:"Voir mes projets",cta_contact:"Me contacter",
+  c1:"Conditionnement",c1s:"AOP, filtrage",c2:"Traitement",c2s:"FPGA, ESP32",c3:"Données",c3s:"mémoire, logique",
+  caption:"Mes projets suivent tous ce chemin : capter un signal, le mettre en forme, le traiter, puis l'afficher.",
+  projects_title:"Projets",projects_lede:"Des projets d'école et des projets personnels, chacun mené de la conception aux tests. Cliquez sur un projet pour voir le détail.",
+  wip:"En cours",details:"Voir le détail",
+  path_title:"Parcours",path_lede:"Formation et expérience en entreprise.",
+  lead_title:"Engagement",lead_lede:"Ce que je fais en dehors des cours, et qui m'apprend à travailler avec les autres.",
+  nav_hobbies:"Loisirs",hobbies_title:"En dehors du labo",hobbies_lede:"Le sport tient une grande place dans ma vie : il m'apprend l'endurance, la régularité et le jeu collectif.",skills_title:"Compétences",skills_lede:"Les outils et langages que j'utilise dans mes projets.",
+  about_title:"À propos",photo:"Photo à venir",
+  about:["J'ai grandi entre la France et les États-Unis, avec sept ans passés à New York. J'y ai pris l'habitude de travailler en anglais et l'envie d'une carrière à l'international.","Après deux ans de classes préparatoires, j'ai choisi l'électronique à l'ENSEIRB-MATMECA. Ce qui m'intéresse le plus, c'est le moment où le code rencontre le matériel : FPGA, microcontrôleurs, et les circuits qui les relient au monde réel.","Je vise l'aéronautique, le spatial, les semi-conducteurs et les télécommunications."],
+  band1:"Étudiant ingénieur à l'ENSEIRB-MATMECA, à Talence, au sud de Bordeaux.",band2:"Avec l'équipe du BDE ENSEIRB-MATMECA que je préside en 2026 – 2027.",facts:[["7 ans","à New York"],["FR · EN","bilingue"],["2028","diplôme d'ingénieur"]],
+  contact_title:"Travaillons ensemble",contact_text:"Je cherche un stage de 3 mois de mi-mai à mi-août 2027, en systèmes embarqués, FPGA ou conception électronique, en France ou à l'étranger.",
+  email:"M'écrire",cv_fr:"CV en français",cv_en:"CV en anglais",mail_note:"",copy:"Copier l'adresse",copied:"Adresse copiée",
+  footer:"Karl Richard · ENSEIRB-MATMECA, Bordeaux",close:"Fermer"},
+ en:{nav_projects:"Projects",nav_path:"Background",nav_skills:"Skills",nav_about:"About",nav_contact:"Contact",
+  status:"Looking for a 3-month internship, mid-May to mid-August 2027",role:"Electronics engineering student",
+  intro:"I design embedded systems and digital and analog hardware, from the sensor to the display. Second-year student at ENSEIRB-MATMECA (Bordeaux INP), bilingual in French and English.",
+  cta_projects:"See my projects",cta_contact:"Get in touch",
+  c1:"Conditioning",c1s:"op-amps, filtering",c2:"Processing",c2s:"FPGA, ESP32",c3:"Data",c3s:"memory, logic",
+  caption:"All my projects follow this path: sense a signal, shape it, process it, then display it.",
+  projects_title:"Projects",projects_lede:"School and personal projects, each taken from design to testing. Click a project to see the details.",
+  wip:"In progress",details:"See details",
+  path_title:"Background",path_lede:"Education and industry experience.",
+  lead_title:"Involvement",lead_lede:"What I do outside class, and what it teaches me about working with people.",
+  nav_hobbies:"Hobbies",hobbies_title:"Outside the lab",hobbies_lede:"Sport is a big part of my life: it teaches me endurance, consistency and teamwork.",skills_title:"Skills",skills_lede:"The tools and languages I use in my projects.",
+  about_title:"About",photo:"Photo coming soon",
+  about:["I grew up between France and the United States, including seven years in New York. That is where I got used to working in English, and where my wish for an international career started.","After two years of preparatory classes, I chose electronics at ENSEIRB-MATMECA. What interests me most is where code meets hardware: FPGAs, microcontrollers, and the circuits that connect them to the real world.","I am aiming for aerospace, space, semiconductors and telecommunications."],
+  band1:"Engineering student at ENSEIRB-MATMECA, in Talence, just south of Bordeaux.",band2:"With the ENSEIRB-MATMECA student union team I lead in 2026 – 2027.",facts:[["7 years","in New York"],["FR · EN","bilingual"],["2028","engineering degree"]],
+  contact_title:"Let's work together",contact_text:"I am looking for a 3-month internship from mid-May to mid-August 2027, in embedded systems, FPGA or electronic design, in France or abroad.",
+  email:"Email me",cv_fr:"CV in French",cv_en:"CV in English",mail_note:"",copy:"Copy address",copied:"Address copied",
+  footer:"Karl Richard · ENSEIRB-MATMECA, Bordeaux",close:"Close"}
+};
+
+/* ============ RENDU ============ */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=(s,l)=>{const p=s.split("|");return l==="en"&&p[1]?p[1]:p[0]};
+const slotHTML=(key,i,cls)=>{const w=WANT[key];if(!SHOW_SLOTS||!w)return"";const txt=w[lang][i]||w[lang][0];return `<figure class="slot ${cls||""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><figcaption>${esc(txt)}</figcaption></figure>`};
+const imgHTML=(ph,cls)=>`<figure class="ph ${cls||""}"><img src="${esc(ph.src)}" alt="${esc(ph[lang]||"")}" loading="lazy">${ph[lang]?`<figcaption>${esc(ph[lang])}</figcaption>`:""}</figure>`;
+const oneImg=key=>{const p=PHOTOS[key]||[];return p.length?imgHTML(p[0],"side"):slotHTML(key,0,"side")};
+const gallery=key=>{const p=PHOTOS[key]||[];if(p.length)return `<div class="gal">${p.map(x=>imgHTML(x)).join("")}</div>`;if(!SHOW_SLOTS||!WANT[key])return"";return `<div class="gal">${WANT[key][lang].map((_,i)=>slotHTML(key,i)).join("")}</div>`};
+let lang="fr";
+try{const s=localStorage.getItem("lang");if(s==="en"||s==="fr")lang=s}catch(e){}
+const $=id=>document.getElementById(id);
+
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll(".lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===lang));
+  $("close").setAttribute("aria-label",t.close);
+
+  $("grid").innerHTML=PROJECTS.map((p,i)=>{const c=p[lang];const tags=(lang==="en"&&p.tagsEn)||p.tags;
+    return `<button class="card rv" type="button" data-id="${esc(p.id)}" style="transition-delay:${i%2*90}ms">
+      <div class="art">${p.cover&&(PHOTOS[p.id]||[])[0]?`<img class="cover" src="${esc(PHOTOS[p.id][0].src)}" alt="">`:(ART[p.art]||"")}${p.status==="wip"?`<span class="badge"><i></i>${esc(t.wip)}</span>`:""}</div>
+      <div class="body"><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p>
+      <div class="tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+      <span class="more">${esc(t.details)}</span></div></button>`}).join("");
+
+  $("tl").innerHTML=PATH.map(e=>{const c=e[lang];return `<li class="rv"><div class="when">${esc(e.when[lang])}</div><h3>${esc(c.t)}</h3><div class="where">${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">`:""}${e.logo?`<img class="logo" src="${esc(e.logo)}" alt="">`:""}<span>${esc(c.w)}</span>${e.url?`<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L6.5 9.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>`:""}</div><ul>${c.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${e.img?gallery(e.img):""}</li>`}).join("");
+  $("lead").innerHTML=LEAD.map(l=>`<div class="lead-item rv">${l.img?oneImg(l.img):""}<h3>${esc(l[lang][0])}</h3><p>${esc(l[lang][1])}</p></div>`).join("");
+  $("skills").innerHTML=SKILLS.map((g,k)=>`<div class="sk rv" style="transition-delay:${k%3*90}ms"><h3>${esc(g[lang])}</h3><ul>${g.i.map((x,n)=>`<li style="--d:${200+n*60}ms">${esc(pick(x,lang))}</li>`).join("")}</ul></div>`).join("");
+  $("hob").innerHTML=HOBBIES.map((h,k)=>{const c=h[lang];return `<article class="hcard rv" style="transition-delay:${k*90}ms"><div class="art">${HOBBY_ART[h.art]}</div><div class="body"><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p>${c.l.length?`<ul class="races">${c.l.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}</div></article>`}).join("");
+  $("about").innerHTML=t.about.map(x=>`<p>${esc(x)}</p>`).join("");
+  $("facts").innerHTML=t.facts.map(f=>`<div class="fact"><strong data-n="${/^\d+/.test(f[0])?parseInt(f[0]):""}">${esc(f[0])}</strong><span>${esc(f[1])}</span></div>`).join("");
+
+  const L=[["email",LINKS.email?"mailto:"+LINKS.email:"",t.email,true],["linkedin",LINKS.linkedin,"LinkedIn"],["github",LINKS.github,"GitHub"],["cv_fr",LINKS.cv_fr,t.cv_fr],["cv_en",LINKS.cv_en,t.cv_en]];
+  $("links").innerHTML=L.map(([k,h,lab,pr])=>`<a class="btn${pr?" primary":""}" href="${esc(h||"#contact")}"${h&&!h.startsWith("mailto")?' target="_blank" rel="noopener"':""}>${esc(lab)}</a>`).join("");
+  if(LINKS.email){const m=$("contact").querySelector(".mail");m.innerHTML=`<span>${esc(LINKS.email)}</span><button type="button" class="copy">${esc(t.copy)}</button>`;
+    m.querySelector(".copy").addEventListener("click",ev=>{const b=ev.currentTarget;const done=()=>{b.textContent=t.copied;setTimeout(()=>b.textContent=t.copy,1800)};try{navigator.clipboard.writeText(LINKS.email).then(done,()=>{})}catch(e){}})}
+  observe();
+}
+
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(root){root.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n;if(!n||RM)return;const txt=el.textContent,rest=txt.replace(/^\d+/,"");const t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");countUp(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+function observe(){document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el))}
+
+/* détail d'un projet */
+const dlg=$("dlg");
+function openProject(id){
+  const p=PROJECTS.find(x=>x.id===id);if(!p)return;const c=p[lang];const t=T[lang];const tags=(lang==="en"&&p.tagsEn)||p.tags;
+  $("dlg-content").innerHTML=`<div class="art dlg-art in">${ART[p.art]||""}${p.status==="wip"?`<span class="badge"><i></i>${esc(t.wip)}</span>`:""}</div>
+   <div class="dlg-body"><h2 id="dlg-title">${esc(c.t)}</h2><p class="ctx">${esc(c.ctx)}</p><p>${esc(c.s)}</p>
+   <ul>${c.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${gallery(p.id)}<div class="tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`;
+  dlg.showModal();
+}
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".card");if(b)openProject(b.dataset.id)});
+$("close").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+/* langue */
+$("lang").addEventListener("click",()=>{
+  const m=$("main");m.classList.add("swap");
+  setTimeout(()=>{lang=lang==="fr"?"en":"fr";try{localStorage.setItem("lang",lang)}catch(e){}render();document.querySelectorAll(".rv").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add("in")});m.classList.remove("swap")},220);
+});
+
+/* en-tête et section active */
+const hdr=$("top");
+const prog=$("prog"),tl=$("tl");
+function onScroll(){hdr.classList.toggle("scrolled",scrollY>8);
+  const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;
+  const r=tl.getBoundingClientRect();const k=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));tl.style.setProperty("--k",k.toFixed(3));
+  tl.querySelectorAll(":scope>li").forEach(li=>li.classList.toggle("lit",li.getBoundingClientRect().top<innerHeight*.75))
+  if(!RM)document.querySelectorAll(".pband img").forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${(k*-12).toFixed(2)}%) scale(1.02)`});
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section[id]").forEach(s=>navIO.observe(s));
+
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("animateMotion").forEach(a=>a.remove());
+render();onScroll();
+}
+</script>
+</body>
+</html>
