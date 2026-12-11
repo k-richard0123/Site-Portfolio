@@ -119,6 +119,12 @@ header.scrolled{border-color:var(--line)}
 .lead-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .lead-item h3{font-size:18px;margin-bottom:4px}
 .lead-item p{margin:0;color:var(--muted);font-size:15.5px}
+.lead-item::after{content:"";display:block;clear:both}
+.lead-item .poster{float:right;width:118px;margin:2px 0 8px 16px;text-decoration:none;color:var(--muted);font-size:12.5px;text-align:center}
+.lead-item .poster img{display:block;width:100%;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.lead-item .poster:hover img{transform:translateY(-3px) rotate(-1deg)}
+.lead-item .poster span{display:block;margin-top:6px}
+@media (max-width:560px){.lead-item .poster{width:92px;margin-left:12px}}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -417,7 +423,9 @@ const PATH = [
 ];
 
 const LEAD = [
- {fr:["Président du BDE ENSEIRB-MATMECA","Je dirige une association de 30 membres (2026 – 2027) : événements, budget, partenariats extérieurs et relations avec l'administration."],en:["President of the ENSEIRB-MATMECA student union","I lead a 30-member student association (2026 – 2027): events, budget, external partnerships and relations with the school."]},
+ {poster:{mini:"img/bde-poster-mini.jpg",full:"img/bde-poster.jpg",fr:"Mon poster pour la Semaine de l'engagement 2026",en:"My poster for the 2026 Student Involvement Week"},
+  fr:["Président du BDE ENSEIRB-MATMECA","Mandat de mars 2026 à mars 2027, à la tête d'une équipe de 30 membres. Je fais le lien entre les élèves et l'administration, et je coordonne les 53 clubs et associations de l'école : soirées, WEI, sécurité, locaux, budget et partenariats. Environ 500 étudiants au WEI et 600 entrées à la soirée Halloween."],
+  en:["President of the ENSEIRB-MATMECA student union","Term from March 2026 to March 2027, leading a 30-member team. I am the link between students and the school's administration, and I coordinate the school's 53 clubs and societies: parties, the freshers' weekend, safety, premises, budget and partnerships. About 500 students at the freshers' weekend and 600 at the Halloween party."]},
  {fr:["HarvardX, Exercising Leadership","Cours en ligne d'Harvard sur edX consacré au leadership adaptatif."],en:["HarvardX, Exercising Leadership","Harvard online course on edX about adaptive leadership."]},
  {fr:["Cours particuliers de maths et de sciences","Depuis 2025, je fais cours à des lycéens en maths, physique et chimie avec Complétude, en adaptant chaque séance à l'élève."],en:["Maths and science tutoring","Since 2025, I have tutored high-school students in maths, physics and chemistry with Complétude, adapting each lesson to the student."]},
  {fr:["Improvisation théâtrale","M'a appris à prendre la parole et à réagir vite en groupe."],en:["Improv theatre","Taught me to speak up and react quickly in a group."]}
@@ -508,7 +516,7 @@ function render(){
       <span class="more">${esc(t.details)}</span></div></button>`}).join("");
 
   $("tl").innerHTML=PATH.map(e=>{const c=e[lang];return `<li class="rv"><div class="when">${esc(e.when[lang])}</div><h3>${esc(c.t)}</h3><div class="where">${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">`:""}${e.logo?`<img class="logo" src="${esc(e.logo)}" alt="">`:""}<span>${esc(c.w)}</span>${e.url?`<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L6.5 9.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>`:""}</div><ul>${c.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${e.img?gallery(e.img):""}</li>`}).join("");
-  $("lead").innerHTML=LEAD.map(l=>`<div class="lead-item rv">${l.img?oneImg(l.img):""}<h3>${esc(l[lang][0])}</h3><p>${esc(l[lang][1])}</p></div>`).join("");
+  $("lead").innerHTML=LEAD.map(l=>`<div class="lead-item rv">${l.img?oneImg(l.img):""}${l.poster?`<a class="poster" href="${esc(l.poster.full)}" target="_blank" rel="noopener"><img src="${esc(l.poster.mini)}" alt="${esc(l.poster[lang])}" loading="lazy"><span>${esc(lang==="fr"?"Voir le poster":"View the poster")}</span></a>`:""}<h3>${esc(l[lang][0])}</h3><p>${esc(l[lang][1])}</p></div>`).join("");
   $("skills").innerHTML=SKILLS.map((g,k)=>`<div class="sk rv" style="transition-delay:${k%3*90}ms"><h3>${esc(g[lang])}</h3><ul>${g.i.map((x,n)=>`<li style="--d:${200+n*60}ms">${esc(pick(x,lang))}</li>`).join("")}</ul></div>`).join("");
   $("hob").innerHTML=HOBBIES.map((h,k)=>{const c=h[lang];return `<article class="hcard rv" style="transition-delay:${k*90}ms"><div class="art">${HOBBY_ART[h.art]}</div><div class="body"><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p>${c.l.length?`<ul class="races">${c.l.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}</div></article>`}).join("");
   $("about").innerHTML=t.about.map(x=>`<p>${esc(x)}</p>`).join("");
