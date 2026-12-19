@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Richard, portfolio (style B)</title>
+<meta name="claude:search" content="Proposition de style B pour un portfolio d'étudiant ingénieur en électronique : vert de circuit imprimé, pistes en cuivre animées, sérigraphie blanche, galerie spirale 3D des projets. Ressemble à une carte électronique vue de près.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="propositions/base.css">
+<style>
+/* STYLE B, « Circuit imprimé » : vert vernis épargne, cuivre, sérigraphie blanche, pastilles dorées. Même palette de jour et de nuit. */
+:root{color-scheme:dark;--bg:#0b3a2b;--deep:#072a1f;--ink:#eef1e6;--muted:#a9c2b4;--line:#2b5e4a;--panel:#0e4433;--soft:#124c3a;
+  --accent:#e39a5c;--warm:#f2c14e;--on-accent:#1b120a;--copper:#c97b45}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;
+  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) 1px,transparent 1.5px);background-size:22px 22px}
+h1,h2,h3,.brand,.d{font-family:"Chakra Petch",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+h2.d{font-size:clamp(38px,5.4vw,68px);line-height:1;display:flex;align-items:center;gap:16px}
+h2.d::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 5px var(--deep),0 0 0 7px var(--copper)}
+header.scrolled{background:color-mix(in srgb,var(--deep) 90%,transparent)}
+.brand{font-size:19px}
+.lang span.on{background:var(--accent);color:var(--on-accent)}
+
+/* accueil : pistes de cuivre qui se tracent puis transportent un signal */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 40px;overflow:hidden;isolation:isolate}
+.traces{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.tr path{fill:none;stroke:var(--copper);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.55;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s cubic-bezier(.6,0,.2,1) forwards}
+.tr path:nth-child(2n){animation-delay:.3s}.tr path:nth-child(3n){animation-delay:.6s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pads circle.pad{fill:var(--warm);stroke:var(--deep);stroke-width:3}
+.pads circle.sig{fill:#fff6d8}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.status{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--copper);border-radius:6px;padding:7px 12px;font-size:15px;margin:0 0 26px;background:var(--deep)}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--warm);animation:led 1.6s infinite}
+@keyframes led{50%{opacity:.25}}
+.hero h1{font-size:clamp(56px,9vw,128px);line-height:.92;font-weight:700}
+.hero h1 span{display:inline-block;animation:on .9s cubic-bezier(.2,.7,.2,1) both}.hero h1 span+span{animation-delay:.15s;color:var(--accent)}
+@keyframes on{from{opacity:0;transform:translateY(30px);filter:blur(6px)}}
+.role{font-size:clamp(22px,2.6vw,32px);font-family:"Chakra Petch",sans-serif;margin:14px 0 6px}
+.intro{color:var(--muted);max-width:58ch;margin:0 0 28px}
+.me{margin:0;position:relative;padding:18px;border:2px solid var(--copper);border-radius:14px;background:var(--deep)}
+.me::before,.me::after{content:"";position:absolute;top:14%;bottom:14%;width:10px;background:repeating-linear-gradient(var(--warm) 0 8px,transparent 8px 20px)}
+.me::before{left:-12px}.me::after{right:-12px}
+.me img{display:block;border-radius:6px;transition:transform .6s}.me:hover img{transform:scale(1.02)}
+.ref{position:absolute;top:-30px;left:0;font:600 15px "Chakra Petch",sans-serif;color:var(--ink)}
+.hchain{margin-top:clamp(32px,5vw,64px)}
+.chain li{background:var(--deep);border-color:var(--copper);border-radius:6px}
+.chain li:not(:last-child)::after{background:var(--copper);height:4px}
+.caption{font-size:14px;color:var(--muted);margin:12px 0 0}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr}.me{max-width:170px;padding:10px;order:-1;margin-top:20px}}
+
+section{position:relative}
+.about{background:var(--deep);padding:clamp(72px,10vw,140px) 0;border-block:2px solid var(--copper)}
+.about h2{margin-bottom:28px}
+.fill p{font-size:clamp(24px,3.2vw,42px);line-height:1.18;margin:0 0 .6em;max-width:32ch;font-weight:500}
+.fill .w.on{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.fact{border:1px solid var(--copper);border-radius:8px;padding:16px 18px;background:var(--bg)}
+.fact strong{display:block;font:700 clamp(30px,4vw,48px)/1 "Chakra Petch",sans-serif;color:var(--warm)}
+.fact span{color:var(--muted)}
+@media(max-width:600px){.facts{grid-template-columns:1fr}}
+
+.projets{background:var(--bg)}
+.projets .head{padding:clamp(72px,9vw,120px) 0 0}.projets .head p{color:var(--muted);max-width:56ch;margin:14px 0 0}
+.sc{border:2px solid var(--copper);background:var(--deep)}.sc.front{outline-color:var(--warm)}
+.sp-info h3{font-size:clamp(30px,3.4vw,44px);line-height:1}
+.sp-info .btn.primary{color:var(--on-accent)}
+.wip{color:var(--warm)}
+.after{padding:24px 0 clamp(64px,8vw,110px)}.after h3{font-size:15px;color:var(--muted);font-weight:500;margin:0 0 6px}
+
+.parcours{padding:clamp(72px,9vw,130px) 0;background:var(--deep)}
+.parcours .lede{color:var(--muted);max-width:56ch;margin:14px 0 40px}
+.tl{position:relative;padding-left:44px}
+.tl::before{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:5px;border-radius:3px;background:var(--copper)}
+.tl>li{position:relative;padding-bottom:44px}
+.tl>li::before{content:"";position:absolute;left:-40px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 4px var(--deep)}
+.tl>li h3{font-size:clamp(24px,2.6vw,32px)}
+.tl .when{color:var(--warm);font-weight:600}
+.tl ul{color:var(--muted)}
+.lead-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);margin-top:clamp(48px,7vw,90px)}
+.lead-list{display:grid;gap:12px}
+.lead-item{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg)}
+.lead-item p{color:var(--muted)}
+@media(max-width:820px){.lead-wrap{grid-template-columns:1fr}}
+
+.skills-sec{padding:clamp(72px,9vw,130px) 0}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.sk{position:relative;background:#101a16;border-radius:6px;padding:18px 18px 20px;border:1px solid #26352e}
+.sk::before,.sk::after{content:"";position:absolute;left:14px;right:14px;height:7px;background:repeating-linear-gradient(90deg,#cfd3cc 0 10px,transparent 10px 22px)}
+.sk::before{top:-8px}.sk::after{bottom:-8px}
+.sk h3{font-size:18px;margin:0 0 12px;color:#e8ebe4}
+.sk li{border-color:#38463f;color:#cfd6cf}
+@media(max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.skills{grid-template-columns:1fr}}
+.skills-sec p{color:var(--muted)}
+
+.loisirs{padding:0 0 clamp(56px,7vw,100px)}
+.loisirs h2{margin-bottom:28px}
+.hob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hcard{border-color:var(--copper);background:var(--deep)}
+@media(max-width:820px){.hob{grid-template-columns:1fr}}
+
+.contact{padding:0 0 24px}
+.card-c{position:relative;background:var(--deep);border:2px solid var(--copper);border-radius:18px;padding:clamp(32px,6vw,72px)}
+.card-c::before,.card-c::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;border:4px solid var(--warm);top:16px}
+.card-c::before{left:16px}.card-c::after{right:16px}
+.card-c h2{font-size:clamp(44px,8vw,110px)}.card-c h2::before{display:none}
+.card-c p{color:var(--muted);max-width:56ch;margin:18px 0 28px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+dialog{background:var(--deep);border:2px solid var(--copper)}
+</style>
+</head>
+<body>
+<header><div class="prog" id="prog"></div><div class="wrap nav">
+  <a class="brand" href="#accueil">Karl Richard</a>
+  <nav aria-label="Sections"><a href="#apropos" data-t="nav_about"></a><a href="#projets" data-t="nav_projects"></a><a href="#parcours" data-t="nav_path"></a><a href="#competences" data-t="nav_skills"></a><a href="#loisirs" data-t="nav_hobbies"></a><a href="#contact" data-t="nav_contact"></a></nav>
+  <button class="lang" id="lang" type="button" aria-label="Changer de langue / Switch language"><span data-l="fr">FR</span><span data-l="en">EN</span></button>
+</div></header>
+
+<main>
+<section class="hero" id="accueil">
+  <svg class="traces" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="tr">
+      <path d="M0 140 H260 L330 210 H560"/><path d="M0 300 H180 L240 360 H520"/><path d="M0 760 H220 L300 680 H600"/>
+      <path d="M1440 120 H1180 L1110 190 H900"/><path d="M1440 470 H1260 L1200 410 H1010"/><path d="M1440 800 H1150 L1080 730 H880"/>
+      <path d="M720 900 V820 L780 760 H960"/><path d="M420 0 V60 L470 110 H640"/>
+    </g>
+    <g class="pads" id="pads"></g>
+  </svg>
+  <div class="hero-in wrap">
+    <div>
+      <p class="status"><i></i><span data-t="status"></span></p>
+      <h1 aria-label="Karl Richard"><span aria-hidden="true">Karl</span> <span aria-hidden="true">Richard</span></h1>
+      <p class="role" data-t="role"></p>
+      <p class="intro" data-t="intro"></p>
+      <div class="cta"><a class="btn primary" href="#projets" data-t="cta_projects"></a><a class="btn" href="#contact" data-t="cta_contact"></a></div>
+    </div>
+    <figure class="me"><span class="ref">U1</span><img src="img/karl.jpg" alt="Portrait de Karl Richard" width="350" height="439"></figure>
+  </div>
+  <div class="wrap hchain"><ol class="chain" id="chain"></ol><p class="caption" data-t="caption"></p></div>
+</section>
+
+<section class="about" id="apropos"><div class="wrap">
+  <h2 class="d" data-t="about_title"></h2>
+  <div class="fill" id="about"></div>
+  <div class="facts" id="facts"></div>
+</div></section>
+
+<section class="projets" id="projets">
+  <div class="wrap head"><h2 class="d" data-t="projects_title"></h2><p data-t="projects_lede"></p></div>
+  <div class="spiral" id="spiral-sec" data-step="45" data-rise="80">
+    <div class="sp-pin">
+      <div class="sp-stage"><div class="sp-ring" id="sp-ring"></div></div>
+      <div><div class="sp-info" id="sp-info" aria-live="polite"></div>
+        <div class="sp-nav"><button type="button" data-goto="-1" aria-label="Projet précédent">←</button><button type="button" data-goto="1" aria-label="Projet suivant">→</button></div></div>
+    </div>
+  </div>
+  <div class="wrap after"><h3 data-t="nav_projects"></h3><ul class="plist" id="plist"></ul></div>
+</section>
+
+<section class="pband" aria-label="ENSEIRB-MATMECA"><img src="img/enseirb.jpg" alt="Le bâtiment de l'ENSEIRB-MATMECA à Talence" loading="lazy"><div class="wrap" style="width:100%"><p data-t="band1"></p></div></section>
+
+<section class="parcours" id="parcours"><div class="wrap">
+  <h2 class="d" data-t="path_title"></h2><p class="lede" data-t="path_lede"></p>
+  <ol class="tl" id="tl"></ol>
+  <div class="lead-wrap"><div><h2 class="d" data-t="lead_title"></h2><p class="lede" data-t="lead_lede"></p></div><div class="lead-list" id="lead"></div></div>
+</div></section>
+
+<section class="pband" aria-label="BDE" style="height:clamp(340px,52vw,640px)"><img src="img/bde.jpg" alt="L'équipe du BDE ENSEIRB-MATMECA 2026 – 2027" loading="lazy" style="object-position:50% 40%"><div class="wrap" style="width:100%"><p data-t="band2"></p></div></section>
+
+<section class="skills-sec" id="competences"><div class="wrap">
+  <h2 class="d" data-t="skills_title"></h2><p data-t="skills_lede" style="opacity:.7;margin:14px 0 0"></p>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<section class="loisirs" id="loisirs"><div class="wrap">
+  <h2 class="d" data-t="hobbies_title"></h2><div class="hob" id="hob"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap"><div class="card-c">
+  <h2 class="d" data-t="contact_title"></h2><p data-t="contact_text"></p>
+  <div class="cta" id="links"></div><p class="mail" id="mail"></p>
+</div></div></section>
+</main>
+<footer><div class="wrap" data-t="footer"></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><button class="close" id="close" type="button" aria-label="Fermer">×</button><div id="dlg-content"></div></dialog>
+<script>
+{/* pastilles en bout de piste et signaux qui circulent */
+const g=document.getElementById("pads"),ns="http://www.w3.org/2000/svg",rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".tr path").forEach((p,i)=>{const L=p.getTotalLength(),e=p.getPointAtLength(L),s=p.getPointAtLength(0);
+  [e,s].forEach(pt=>{const c=document.createElementNS(ns,"circle");c.setAttribute("class","pad");c.setAttribute("cx",pt.x);c.setAttribute("cy",pt.y);c.setAttribute("r",9);g.appendChild(c)});
+  if(!rm){const c=document.createElementNS(ns,"circle");c.setAttribute("class","sig");c.setAttribute("r",4);const m=document.createElementNS(ns,"animateMotion");m.setAttribute("dur",(2.6+i*.35)+"s");m.setAttribute("begin",(2.4+i*.2)+"s");m.setAttribute("repeatCount","indefinite");m.setAttribute("path",p.getAttribute("d"));c.appendChild(m);g.appendChild(c)}});
+}
+</script>
+<script src="propositions/data.js"></script>
+<script src="propositions/core.js"></script>
+</body>
+</html>

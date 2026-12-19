@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois styles pour le portfolio</title>
+<meta name="claude:search" content="Page de choix entre trois propositions de design pour un portfolio d'étudiant ingénieur en électronique : monochrome éditorial, circuit imprimé vert et cuivre, aplat bleu avec onde d'oscilloscope. Chaque carte montre l'accueil et la galerie spirale des projets et ouvre la maquette complète.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#121212);--ink:light-dark(#111,#eee);--muted:light-dark(#5b5a57,#a5a29c);--card:light-dark(#fff,#1c1c1c);--line:light-dark(#dddad3,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-.03em}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+a.c{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s,box-shadow .35s}
+a.c:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(0,0,0,.45)}
+a.c:focus-visible{outline:3px solid #ff3d1f;outline-offset:3px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:1366/820;object-fit:cover}
+.b{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.b p{margin:0;color:var(--muted)}
+.sw{display:flex;gap:6px;margin-top:4px}.sw i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.go{margin-top:auto;padding-top:10px;font-weight:600}
+ul{color:var(--muted);padding-left:18px;margin:4px 0 0}
+.note{margin-top:36px;color:var(--muted);font-size:15px;max-width:70ch}
+</style>
+</head>
+<body>
+<main>
+  <h1>Trois styles pour ton portfolio</h1>
+  <p class="lede">Chaque maquette reprend tout le contenu actuel du site, en français et en anglais, avec la galerie spirale pour les projets : fais défiler la section Projets pour faire tourner les cartes, clique sur une carte pour ouvrir la fiche détaillée. Ouvre-les en grand écran puis sur téléphone.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Tu peux aussi mélanger : par exemple la typographie du style A avec les couleurs du style B, ou le parcours horizontal du style C dans un autre style.</p>
+</main>
+<script>
+{
+const S=[
+ {k:"a",t:"A. Monochrome",sw:["#d9d8d4","#0b0b0b","#f4f1ec","#ff3d1f"],p:"Le plus proche du site que tu m'as montré : gris béton, noir, blanc cassé et un seul rouge. Nom géant incliné, photo inclinée en noir et blanc.",
+  e:["Texte « À propos » qui se remplit mot à mot au défilement","Galerie spirale sur fond noir","Parcours en cartes qui s'empilent"]},
+ {k:"b",t:"B. Circuit imprimé",sw:["#0b3a2b","#072a1f","#e39a5c","#f2c14e"],p:"Ton métier en décor : vert de carte électronique, pistes de cuivre qui se tracent à l'ouverture et transportent un signal, ta photo montée comme une puce.",
+  e:["Pistes animées sur l'accueil","Compétences présentées comme des composants","Parcours le long d'une piste avec pastilles"]},
+ {k:"c",t:"C. Signal",sw:["#1d2fd8","#ffffff","#0a0f2e","#ff5a3c"],p:"Une affiche graphique : grand aplat bleu outremer, typo très grasse, onde d'oscilloscope qui réagit à la souris.",
+  e:["Onde interactive sur l'accueil","Parcours qui défile à l'horizontale","Galerie spirale sur fond bleu"]}
+];
+document.getElementById("grid").innerHTML=S.map(s=>`<a class="c" href="style-${s.k}.html">
+ <div class="shots"><img src="propositions/apercu-${s.k}-accueil.jpg" alt="Accueil du style ${s.t}"><img src="propositions/apercu-${s.k}-projets.jpg" alt="Galerie spirale du style ${s.t}"></div>
+ <div class="b"><h2>${s.t}</h2><div class="sw">${s.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</div><p>${s.p}</p><ul>${s.e.map(x=>`<li>${x}</li>`).join("")}</ul><span class="go">Ouvrir la maquette →</span></div></a>`).join("");
+}
+</script>
+</body>
+</html>
