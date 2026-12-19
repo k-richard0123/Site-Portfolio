@@ -75,7 +75,15 @@ section{position:relative}
 /* parcours : cartes qui s'empilent */
 .parcours{padding:clamp(72px,9vw,130px) 0}
 .parcours .lede{color:var(--muted);max-width:56ch;margin:14px 0 40px}
-.tl>li{position:sticky;top:calc(84px + var(--i)*18px);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,40px);margin-bottom:28px;box-shadow:0 -18px 40px -30px rgba(0,0,0,.35)}
+.tl>li{position:sticky;top:calc(84px + var(--i)*18px);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,40px);margin-bottom:28px;box-shadow:0 -18px 40px -30px rgba(0,0,0,.35);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px);align-content:start;min-height:min(440px,calc(100svh - 150px))}
+.tl>li>*{grid-column:1}
+.tl>li>.gal{grid-column:2;grid-row:1/span 6;align-self:center;margin:0;flex-wrap:wrap;overflow:visible;gap:14px}
+.tl>li>.gal>.ph{width:auto;max-width:100%;flex:1 1 130px}
+.tl>li>.gal .ph img{width:100%;height:clamp(150px,24vh,250px);max-width:100%;object-fit:cover}
+.tl>li>.gal .ph figcaption{max-width:none}
+@media(max-width:860px){.tl>li>.gal>.ph{flex:0 0 auto;width:min-content}.tl>li>.gal .ph img{width:auto;height:200px}}
+@media(max-width:860px){.tl>li{position:relative;top:auto;display:block;min-height:0}.tl>li>.gal{margin-top:14px;flex-wrap:nowrap;overflow-x:auto}}
 .tl>li:nth-child(1){--i:0}.tl>li:nth-child(2){--i:1}.tl>li:nth-child(3){--i:2}
 .tl>li h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,48px);line-height:1}
 .tl .when{font-weight:600;color:var(--accent);font-size:15px}

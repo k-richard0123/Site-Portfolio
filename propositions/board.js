@@ -149,6 +149,17 @@ function render(){
   if(flat()){card.innerHTML=PROJECTS.map((_,k)=>`<article class="j-flat">${cardHTML(k)}</article>`).join("");return}
   shown=-2;update();
 }
+/* aimant : quand on arrête de défiler près d'une puce, la page s'y place toute seule */
+let snapT=0,snapping=false;
+function snap(){
+  if(flat()||document.querySelector("dialog[open]"))return;
+  const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight;if(r.top>0||r.bottom<innerHeight)return;
+  const p=-r.top/run,reach=(W[0]/SUM)*.55+(W[1]/SUM)*.5;
+  let best=-1,dist=1;[0,1,2,3].forEach(k=>{const d=Math.abs(p-holdAt(k));if(d<dist){dist=d;best=k}});
+  if(best<0||dist>reach||dist<(W[1]/SUM)*.35)return;
+  snapping=true;scrollTo({top:r.top+scrollY+run*holdAt(best),behavior:RM?"auto":"smooth"});setTimeout(()=>snapping=false,700);
+}
+addEventListener("scroll",()=>{if(snapping)return;clearTimeout(snapT);snapT=setTimeout(snap,160)},{passive:true});
 sec.classList.toggle("flat",RM);
 sec.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o)openProject(o.dataset.open);const j=e.target.closest("[data-j]");if(j)go(+j.dataset.j)});
 hooks.render.push(render);hooks.scroll.push(update);hooks.resize.push(()=>{first=true;update()});
