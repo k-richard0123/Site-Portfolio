@@ -7,6 +7,8 @@ const pick=(s,l)=>{const p=s.split("|");return l==="en"&&p[1]?p[1]:p[0]};
 const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lang="fr";
+/* points d'accroche pour les modules propres à une page (carte électronique, bibliothèque…) */
+const hooks={render:[],scroll:[],resize:[]};
 try{const s=localStorage.getItem("lang");if(s==="en"||s==="fr")lang=s}catch(e){}
 
 const imgHTML=ph=>`<figure class="ph"><img src="${esc(ph.src)}" alt="${esc(ph[lang]||"")}" loading="lazy">${ph[lang]?`<figcaption>${esc(ph[lang])}</figcaption>`:""}</figure>`;
@@ -112,7 +114,7 @@ function render(){
   $("close")?.setAttribute("aria-label",t.close);
   /* texte qui se « remplit » mot à mot au défilement */
   document.querySelectorAll(".fill").forEach(box=>{(box.querySelector("p")?box.querySelectorAll("p"):[box]).forEach(p=>{if(p.dataset.split===p.textContent)return;const w=p.textContent.split(/(\s+)/);p.innerHTML=w.map(x=>/^\s+$/.test(x)?x:`<span class="w">${esc(x)}</span>`).join("");p.dataset.split=p.textContent})});
-  hsMeasure();drawSpiral();fillWords();hsMove();
+  hsMeasure();drawSpiral();fillWords();hsMove();hooks.render.forEach(f=>f());
 }
 
 /* ---------- fiche projet ---------- */
@@ -135,13 +137,14 @@ function onScroll(){
   hdr?.classList.toggle("scrolled",scrollY>8);
   if(prog){const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`}
   if(!RM)document.querySelectorAll(".pband img").forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${(k*-12).toFixed(2)}%)`});
-  drawSpiral();fillWords();hsMove();ticking=false;
+  drawSpiral();fillWords();hsMove();hooks.scroll.forEach(f=>f());ticking=false;
 }
 addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-addEventListener("resize",()=>{hsMeasure();onScroll()});addEventListener("load",()=>{hsMeasure();onScroll()});
+addEventListener("resize",()=>{hsMeasure();hooks.resize.forEach(f=>f());onScroll()});addEventListener("load",()=>{hsMeasure();onScroll()});
 const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("main section[id]").forEach(s=>navIO.observe(s));
 if(RM)document.querySelectorAll("animateMotion").forEach(a=>a.remove());
 
+window.PF={esc,openProject,RM,hooks,lang:()=>lang,refresh:onScroll};
 setupSpiral();render();onScroll();
 }

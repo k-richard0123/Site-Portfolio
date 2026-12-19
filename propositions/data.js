@@ -127,3 +127,19 @@ const T = {
   email:"Email me",cv_fr:"CV in French",cv_en:"CV in English",mail_note:"",copy:"Copy address",copied:"Address copied",
   footer:"Karl Richard · ENSEIRB-MATMECA, Bordeaux",close:"Close"}
 };
+
+/* Détail affiché quand on survole une partie de la bibliothèque des compétences (même ordre que SKILLS) */
+const SKILL_INFO = [
+ {fr:"Mis en pratique dans le décodeur SSTV vers VGA : machine à états qui détecte les tops de synchronisation, mémoire vidéo dual-port et contrôleur VGA, sur une carte Nexys 4 cadencée à 100 MHz.",
+  en:"Put into practice in the SSTV to VGA decoder: a state machine that detects the sync pulses, a dual-port video RAM and a VGA controller, on a Nexys 4 board clocked at 100 MHz."},
+ {fr:"La station de mesure du jardin tourne sur un ESP32 avec un firmware en C++ sous PlatformIO, une horloge DS3231 et l'enregistrement sur carte microSD. Mes projets sont publiés sur GitHub.",
+  en:"The garden monitoring station runs on an ESP32 with C++ firmware built with PlatformIO, a DS3231 clock and logging to a microSD card. My projects are published on GitHub."},
+ {fr:"L'indicateur d'indice UV : photodiode, amplificateur à transimpédance (AOP LMC6482) et bargraphe LM3914, simulés sous Proteus puis gravés à l'école. Aussi un amplificateur push-pull à MOSFET conçu sous Proteus.",
+  en:"The UV index meter: photodiode, transimpedance amplifier (LMC6482 op-amp) and LM3914 bar graph, simulated in Proteus then etched at school. Also a MOSFET push-pull amplifier designed in Proteus."},
+ {fr:"Le décodeur SSTV démodule un signal audio et repère les tops de synchronisation à 1200 Hz. Le traitement du signal fait partie de mon cursus à l'ENSEIRB-MATMECA.",
+  en:"The SSTV decoder demodulates an audio signal and detects the 1200 Hz sync pulses. Signal processing is part of my course at ENSEIRB-MATMECA."},
+ {fr:"La carte interactive des anciens de Fénelon Sainte-Marie : carte Leaflet, filtres en JavaScript, données JSON, publiée sur GitHub Pages. Ce site est aussi fait à la main en HTML, CSS et JavaScript.",
+  en:"The interactive map of Fénelon Sainte-Marie alumni: a Leaflet map, JavaScript filters, JSON data, hosted on GitHub Pages. This site is also hand-written in HTML, CSS and JavaScript."},
+ {fr:"Sept ans passés à New York : je travaille en anglais sans difficulté. Je continue l'espagnol.",
+  en:"Seven years in New York: I work in English with ease. I am still taking Spanish classes."}
+];
