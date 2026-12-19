@@ -1,72 +1,90 @@
-/* Contact : effet « Venom ». Une goutte suit la souris dans le bloc contact ; près d'un moyen de
-   me contacter, elle lance un filament vers lui et le bouton est attiré vers la souris. */
+/* Contact : effet « Venom ». Quand la souris approche d'un moyen de me contacter, le bouton se couvre
+   d'un liseré visqueux et lance deux ou trois filaments qui viennent attraper le curseur.
+   Les formes sont dessinées en cercles sur un canvas ; un filtre SVG (flou + seuil + reflet) les fait
+   fusionner en une matière lisse et brillante, dans le rouge du site. */
 {
 const card=document.querySelector(".card-c");
 const fine=matchMedia("(hover: hover) and (pointer: fine)").matches,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(card&&fine&&!RM){
-const cv=document.createElement("canvas");cv.className="venom";cv.setAttribute("aria-hidden","true");card.prepend(cv);
+const NS="http://www.w3.org/2000/svg";
+const svg=document.createElementNS(NS,"svg");svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");svg.style.position="absolute";
+svg.innerHTML=`<filter id="venom-goo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/>
+<feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="g"/>
+<feGaussianBlur in="g" stdDeviation="2.5" result="h"/>
+<feSpecularLighting in="h" surfaceScale="5" specularConstant="1.1" specularExponent="30" lighting-color="#fff4ee" result="s"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>
+<feComposite in="s" in2="g" operator="in" result="si"/>
+<feComposite in="g" in2="si" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0"/>
+</filter>`;
+card.append(svg);
+const cv=document.createElement("canvas");cv.className="venom";cv.setAttribute("aria-hidden","true");cv.style.filter="url(#venom-goo)";card.prepend(cv);
 const ctx=cv.getContext("2d");
-const RANGE=440;
-let W=0,H=0,dpr=1,m={x:0,y:0,in:false},b={x:0,y:0,r:0},t=0,raf=0;
+const RANGE=320,LMAX=300,NT=3;
+let W=0,H=0,dpr=1,m={x:-999,y:-999,in:false},t=0,raf=0,drop=0;
 const size=()=>{const r=card.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px"};
 const targets=()=>[...card.querySelectorAll(".btn,.copy")];
-card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;if(!m.in){m.in=true;b.x=m.x;b.y=m.y}if(!raf)raf=requestAnimationFrame(loop)});
-card.addEventListener("pointerleave",()=>{m.in=false;targets().forEach(el=>{el.style.transform="";el.classList.remove("bit")})});
-addEventListener("resize",size);size();
+/* état par bouton : g = présence du liseré ; chaque tentacule a un bout et un point milieu montés sur ressorts */
+const st=new Map();
+const S=el=>{if(!st.has(el))st.set(el,{g:0,ten:Array.from({length:NT},(_,j)=>({tx:0,ty:0,vx:0,vy:0,cx:0,cy:0,cvx:0,cvy:0,init:false,ph:j*2.3+Math.random()}))});return st.get(el)};
+const wake=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;m.in=true;wake()});
+card.addEventListener("pointerleave",()=>{m.in=false;wake()});
+addEventListener("resize",()=>{size();wake()});size();
 
-/* un tentacule : une ligne qui ondule comme une vague, épaisse à la base et fine au bout */
-function strand(x0,y0,x1,y1,w0,ph,amp){
-  const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,N=18;
-  let px=x0,py=y0;
-  for(let i=1;i<=N;i++){const u=i/N,env=Math.sin(Math.PI*u)*(1-u*.3);
-    const off=Math.sin(u*9-t*7+ph)*amp*env+Math.sin(u*4+t*3+ph*2)*amp*.5*env;
-    const x=x0+dx*u+nx*off,y=y0+dy*u+ny*off,w=w0*(1-u)+1.2;
-    ctx.lineWidth=w;ctx.strokeStyle="#ff3d1f";ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
-    if(w>3){ctx.lineWidth=w*.35;ctx.strokeStyle="#7a1407";ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke()}
-    px=x;py=y}
-  return[px,py];
-}
+const blob=(x,y,r)=>{if(r<.3)return;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
+const near=(R,x,y)=>[Math.max(R.l,Math.min(R.r,x)),Math.max(R.t,Math.min(R.b,y))];
+
 function loop(){
   raf=0;t+=.016;
   const cr=card.getBoundingClientRect();
-  let pull={x:0,y:0};const hits=[];
-  targets().forEach((el,k)=>{
-    const r=el.getBoundingClientRect(),cx=r.left-cr.left+r.width/2,cy=r.top-cr.top+r.height/2;
-    /* distance au bord du bouton, pas à son centre */
-    const ex=Math.max(r.left-cr.left-m.x,0,m.x-(r.right-cr.left)),ey=Math.max(r.top-cr.top-m.y,0,m.y-(r.bottom-cr.top)),d=Math.hypot(ex,ey);
-    const a=m.in?Math.max(0,1-d/RANGE):0;
-    const g=a*a;el.style.transform=a?`translate(${((m.x-cx)*.14*g).toFixed(1)}px,${((m.y-cy)*.2*g).toFixed(1)}px)`:"";
-    el.classList.toggle("bit",a>.8);
-    if(a>0){hits.push({cx,cy,a,k,w:r.width,h:r.height});pull.x+=(cx-m.x)*a**3*.4;pull.y+=(cy-m.y)*a**3*.4}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle="#ff3d1f";
+  let busy=false,attached=0;
+  /* seul le bouton le plus proche s'anime vraiment (le second un peu), pour rester sobre */
+  const list=targets().map(el=>{const r=el.getBoundingClientRect();
+    const R={l:r.left-cr.left,t:r.top-cr.top,r:r.right-cr.left,b:r.bottom-cr.top};
+    const [nx,ny]=near(R,m.x,m.y);return{el,R,nx,ny,d:Math.hypot(m.x-nx,m.y-ny)}}).sort((p,q)=>p.d-q.d);
+  list.forEach((o,rank)=>{
+    const s=S(o.el),R=o.R,w=R.r-R.l,h=R.b-R.t,cx=(R.l+R.r)/2,cy=(R.t+R.b)/2;
+    const a=m.in&&rank<2?Math.max(0,1-o.d/RANGE)*(rank?.5:1):0;
+    s.g+=((a>0?Math.min(1,.35+a):0)-s.g)*.09;
+    const pg=a*a;o.el.style.transform=pg>.01?`translate(${((m.x-cx)*.07*pg).toFixed(1)}px,${((m.y-cy)*.1*pg).toFixed(1)}px)`:"";
+    o.el.classList.toggle("bit",a>.75);
+    if(s.g<.02){s.ten.forEach(T=>T.init=false);return}
+    busy=true;
+    /* liseré : des gouttes le long du contour, qui bouillonnent et s'épaississent du côté de la souris */
+    const per=2*(w+h),n=Math.max(12,Math.round(per/11));
+    for(let i=0;i<n;i++){let u=i/n*per,x,y;
+      if(u<w){x=R.l+u;y=R.t}else if((u-=w)<h){x=R.r;y=R.t+u}else if((u-=h)<w){x=R.r-u;y=R.b}else{u-=w;x=R.l;y=R.b-u}
+      const face=Math.max(0,1-Math.hypot(x-o.nx,y-o.ny)/90);
+      blob(x,y,s.g*(2.6+1.1*Math.sin(t*3+i*1.7)+5*face*a))}
+    /* tentacules */
+    const dx=m.x-o.nx,dy=m.y-o.ny,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist,px=-uy,py=ux;
+    const reach=LMAX*s.g*(rank?.5:1),hold=dist<reach&&a>0;
+    if(hold&&!rank)attached=Math.max(attached,s.g);
+    s.ten.forEach((T,j)=>{
+      const off=(j-(NT-1)/2)*24;
+      const rx=Math.max(R.l,Math.min(R.r,o.nx+px*off)),ry=Math.max(R.t,Math.min(R.b,o.ny+py*off));
+      /* cible : le curseur s'il est à portée, sinon aussi loin que possible vers lui, en tâtonnant */
+      const k=a>0?Math.min(1,reach/Math.max(1,Math.hypot(m.x-rx,m.y-ry))):0,sway=(hold?3:14)*Math.sin(t*2.2+T.ph);
+      const gx=rx+(m.x-rx)*k+px*sway*(1-j*.2),gy=ry+(m.y-ry)*k+py*sway*(1-j*.2);
+      if(!T.init){T.tx=rx;T.ty=ry;T.cx=rx;T.cy=ry;T.vx=T.vy=T.cvx=T.cvy=0;T.init=true}
+      /* ressort amorti sur le bout ; le milieu suit avec retard, ce qui donne l'effet de fouet */
+      const kk=hold?.22:.12;T.vx=(T.vx+(gx-T.tx)*kk)*.72;T.vy=(T.vy+(gy-T.ty)*kk)*.72;T.tx+=T.vx;T.ty+=T.vy;
+      const mx=(rx+T.tx)/2+px*Math.sin(t*3.1+T.ph)*10,my=(ry+T.ty)/2+py*Math.sin(t*3.1+T.ph)*10;
+      T.cvx=(T.cvx+(mx-T.cx)*.06)*.8;T.cvy=(T.cvy+(my-T.cy)*.06)*.8;T.cx+=T.cvx;T.cy+=T.cvy;
+      const len=Math.hypot(T.tx-rx,T.ty-ry);if(len<4)return;
+      /* épais à la racine, fin au bout ; une impulsion parcourt le filament quand il tient le curseur */
+      const r0=(7-j)*s.g,r1=hold?3:2.6,steps=Math.max(8,Math.round(len/5));
+      for(let i=0;i<=steps;i++){const u=i/steps,v=1-u;
+        const x=v*v*rx+2*v*u*T.cx+u*u*T.tx,y=v*v*ry+2*v*u*T.cy+u*u*T.ty;
+        const pulse=hold?2.2*Math.max(0,1-Math.abs(u-((t*1.3+j*.33)%1))*9):0;
+        blob(x,y,r0+(r1-r0)*Math.pow(u,.7)+pulse)}
+    });
   });
-  /* la goutte suit la souris avec du retard et se laisse tirer vers le bouton le plus proche */
-  const tx=m.x+pull.x,ty=m.y+pull.y;
-  b.x+=(tx-b.x)*.18;b.y+=(ty-b.y)*.18;b.r+=((m.in?19:0)-b.r)*.15;
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  ctx.lineCap="round";
-  const top=hits.sort((p,q)=>q.a-p.a).slice(0,4);
-  /* tentacules vers les boutons : plusieurs brins par bouton, plus il est proche plus ils vont loin */
-  top.forEach(h=>{
-    const reach=Math.min(1,.25+h.a*1.4);
-    for(let j=0;j<3;j++){
-      const ox=(j-1)*Math.min(h.w*.3,26),ex=h.cx+ox,ey=h.cy+(j-1)*4;
-      const x1=b.x+(ex-b.x)*reach,y1=b.y+(ey-b.y)*reach;
-      const [qx,qy]=strand(b.x,b.y,x1,y1,b.r*(.75-j*.12)*(.6+h.a*.6),h.k*1.7+j*2.1,10+18*(1-h.a));
-      if(reach>.95){ctx.fillStyle="#ff3d1f";ctx.beginPath();ctx.arc(qx,qy,2.5+3*h.a,0,7);ctx.fill()}
-    }
-  });
-  /* pseudopodes au repos : de petites pointes qui se tortillent autour de la goutte */
-  if(b.r>.5)for(let i=0;i<7;i++){const an=i/7*Math.PI*2+t*.6+Math.sin(t*1.3+i)*.4,len=b.r*(1.1+.9*Math.sin(t*2.3+i*1.9));
-    strand(b.x,b.y,b.x+Math.cos(an)*len*1.6,b.y+Math.sin(an)*len*1.6,b.r*.45,i*1.3,5)}
-  /* corps : contour organique qui gonfle vers les boutons attirés */
-  if(b.r>.5){ctx.fillStyle="#ff3d1f";ctx.beginPath();
-    for(let i=0;i<=40;i++){const an=i/40*Math.PI*2;let r=b.r*(1+.18*Math.sin(an*3+t*4)+.12*Math.sin(an*5-t*3));
-      top.forEach(h=>{const d=Math.cos(an-Math.atan2(h.cy-b.y,h.cx-b.x));if(d>0)r+=b.r*.7*h.a*d**6});
-      const x=b.x+Math.cos(an)*r,y=b.y+Math.sin(an)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
-    ctx.fill();
-    ctx.fillStyle="#7a1407";for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(b.x+Math.cos(t*1.7+i*2.1)*b.r*.4,b.y+Math.sin(t*1.3+i*2.1)*b.r*.4,b.r*(.16+.05*Math.sin(t*3+i)),0,7);ctx.fill()}
-    ctx.fillStyle="rgba(255,255,255,.6)";ctx.beginPath();ctx.ellipse(b.x-b.r*.35,b.y-b.r*.4,b.r*.22,b.r*.13,-.6,0,7);ctx.fill()}
-  if(m.in||b.r>.5)raf=requestAnimationFrame(loop);else ctx.clearRect(0,0,W,H);
+  /* goutte sous le curseur quand il est attrapé */
+  drop+=((m.in&&attached>.3?8:0)-drop)*.18;
+  if(drop>.3){blob(m.x,m.y,drop);busy=true}
+  if(busy||m.in)raf=requestAnimationFrame(loop);
 }
 }
 }
