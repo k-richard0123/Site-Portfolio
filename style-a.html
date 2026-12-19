@@ -15,7 +15,7 @@
   --panel:light-dark(#f4f1ec,#1f1f1f);--soft:light-dark(#e9e6e0,#262626);--accent:#ff3d1f;--warm:#ff3d1f;--paper:light-dark(#f4f1ec,#111)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif}
-.d{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.9;margin:0}
+.d{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:1.02;margin:0}
 h2.d{font-size:clamp(56px,11vw,150px)}
 section{position:relative}
 .brand{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
@@ -85,7 +85,7 @@ section{position:relative}
 @media(max-width:860px){.tl>li>.gal>.ph{flex:0 0 auto;width:min-content}.tl>li>.gal .ph img{width:auto;height:200px}}
 @media(max-width:860px){.tl>li{position:relative;top:auto;display:block;min-height:0}.tl>li>.gal{margin-top:14px;flex-wrap:nowrap;overflow-x:auto}}
 .tl>li:nth-child(1){--i:0}.tl>li:nth-child(2){--i:1}.tl>li:nth-child(3){--i:2}
-.tl>li h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,48px);line-height:1}
+.tl>li h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,48px);line-height:1.08}
 .tl .when{font-weight:600;color:var(--accent);font-size:15px}
 .lead-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);margin-top:clamp(56px,8vw,110px)}
 .lead-list{display:grid;gap:0;border-top:1px solid var(--ink)}
@@ -111,6 +111,10 @@ section{position:relative}
 .contact{padding:0 0 24px}
 .card-c{background:#0b0b0b;color:#f1eee8;border-radius:28px;padding:clamp(32px,6vw,80px);--line:#3a3a3a;--muted:#a9a59d}
 .card-c h2{font-size:clamp(60px,12vw,170px)}
+.card-c{position:relative;overflow:hidden;isolation:isolate}.card-c>*:not(.venom){position:relative;z-index:1}
+.venom{position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+.card-c .btn{transition:border-color .25s,background .25s,color .25s}
+.card-c .btn.bit{border-color:var(--accent);color:#fff}.card-c .copy.bit{color:var(--accent)}
 .card-c p{color:var(--muted);max-width:56ch;margin:18px 0 28px}
 .card-c .btn{border-color:#444}.card-c .btn.primary{border-color:var(--accent)}
 footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
@@ -159,7 +163,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 .j-card.show{opacity:1;transform:translateY(-50%);pointer-events:auto}
 .j-card .art{aspect-ratio:16/7;display:grid;place-items:center;background:#e9e6e0}.j-card .art svg{width:80%;height:84%}
 .jc-b{padding:18px 22px 22px}
-.jc-b h3{font:400 clamp(30px,3vw,42px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:4px 0 6px}
+.jc-b h3{font:400 clamp(30px,3vw,42px)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;margin:4px 0 6px}
 .jc-n,.jc-ctx{font-size:14px;color:var(--muted);margin:0}.jc-s{margin:10px 0 12px;font-size:16px}
 .j-card .tags{margin-bottom:16px}
 .j-nav{position:absolute;left:max(5vw,16px);top:84px;display:flex;align-items:center;gap:10px;color:#9c9890;font-size:14px}
@@ -205,7 +209,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 .sh-detail.flip>*{animation:flip .55s cubic-bezier(.2,.8,.2,1) both}
 .sh-detail.flip>*:nth-child(2){animation-delay:.04s}.sh-detail.flip>*:nth-child(3){animation-delay:.08s}.sh-detail.flip>*:nth-child(4){animation-delay:.12s}
 @keyframes flip{from{opacity:0;transform:rotateY(-35deg) translateX(-20px);transform-origin:left}}
-.sh-detail h3{font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:4px 0 10px}
+.sh-detail h3{font:400 30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:4px 0 10px}
 .sh-detail p{margin:0 0 12px;color:var(--muted)}.sh-detail .sh-k{font-size:14px;margin:0}
 .sh-detail ul{margin:0;padding-left:18px}.sh-detail li{margin-bottom:4px}
 .sh-hint{font-size:16px}
@@ -306,5 +310,6 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <script src="propositions/core.js"></script>
 <script src="propositions/board.js"></script>
 <script src="propositions/shelf.js"></script>
+<script src="propositions/venom.js"></script>
 </body>
 </html>
