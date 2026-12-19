@@ -160,11 +160,3 @@ dialog[open]{animation:dlg .45s cubic-bezier(.2,.7,.2,1)}
 .hs.off .hs-pin{position:static;height:auto;overflow:visible}
 .hs.off .hs-track{width:auto;flex-direction:column}
 
-/* défilement rapide sur les bords */
-.fast{position:fixed;top:0;bottom:0;width:9vw;z-index:25;pointer-events:none;opacity:0;transition:opacity .25s}
-.fast.l{left:0;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
-.fast.r{right:0;background:linear-gradient(270deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
-.fast.on{opacity:1}
-.fast::after{content:attr(data-t) "  ⇅";position:absolute;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
-.fast.l::after{left:14px}.fast.r::after{right:14px;transform:translateY(-50%)}
-@media(hover:none){.fast{display:none}}
