@@ -29,12 +29,22 @@ h2{margin:0;font-size:24px;letter-spacing:-.02em}
 .go{margin-top:auto;padding-top:10px;font-weight:600}
 ul{color:var(--muted);padding-left:18px;margin:4px 0 0}
 .note{margin-top:36px;color:var(--muted);font-size:15px;max-width:70ch}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.bar button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#view{display:block;width:100%;height:calc(100vh - 66px);height:calc(100dvh - 66px);border:0}
+#view[hidden]{display:none}
+html,body{height:100%}
 </style>
 </head>
 <body>
-<main>
+<div class="bar" role="tablist" aria-label="Choisir un style">
+  <button type="button" data-v="" class="on">Les trois styles</button><button type="button" data-v="a">A. Monochrome</button><button type="button" data-v="b">B. Circuit imprimé</button><button type="button" data-v="c">C. Signal</button>
+</div>
+<iframe id="view" title="Maquette du style choisi" hidden></iframe>
+<main id="home">
   <h1>Trois styles pour ton portfolio</h1>
-  <p class="lede">Chaque maquette reprend tout le contenu actuel du site, en français et en anglais, avec la galerie spirale pour les projets : fais défiler la section Projets pour faire tourner les cartes, clique sur une carte pour ouvrir la fiche détaillée. Ouvre-les en grand écran puis sur téléphone.</p>
+  <p class="lede">Chaque maquette reprend tout le contenu actuel du site, en français et en anglais, avec la galerie spirale pour les projets : fais défiler la section Projets pour faire tourner les cartes, clique sur une carte pour ouvrir la fiche détaillée. Choisis un style dans la barre du haut ou clique sur une carte ; reviens ici avec « Les trois styles ».</p>
   <div class="grid" id="grid"></div>
   <p class="note">Tu peux aussi mélanger : par exemple la typographie du style A avec les couleurs du style B, ou le parcours horizontal du style C dans un autre style.</p>
 </main>
@@ -48,9 +58,20 @@ const S=[
  {k:"c",t:"C. Signal",sw:["#1d2fd8","#ffffff","#0a0f2e","#ff5a3c"],p:"Une affiche graphique : grand aplat bleu outremer, typo très grasse, onde d'oscilloscope qui réagit à la souris.",
   e:["Onde interactive sur l'accueil","Parcours qui défile à l'horizontale","Galerie spirale sur fond bleu"]}
 ];
-document.getElementById("grid").innerHTML=S.map(s=>`<a class="c" href="style-${s.k}.html">
+document.getElementById("grid").innerHTML=S.map(s=>`<a class="c" href="#${s.k}" data-k="${s.k}">
  <div class="shots"><img src="propositions/apercu-${s.k}-accueil.jpg" alt="Accueil du style ${s.t}"><img src="propositions/apercu-${s.k}-projets.jpg" alt="Galerie spirale du style ${s.t}"></div>
  <div class="b"><h2>${s.t}</h2><div class="sw">${s.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</div><p>${s.p}</p><ul>${s.e.map(x=>`<li>${x}</li>`).join("")}</ul><span class="go">Ouvrir la maquette →</span></div></a>`).join("");
+/* chaque maquette s'affiche dans un cadre sous la barre : pas besoin de changer de page */
+const view=document.getElementById("view"),home=document.getElementById("home"),btns=document.querySelectorAll(".bar button");
+function show(k){
+  btns.forEach(b=>b.classList.toggle("on",b.dataset.v===k));
+  if(k){if(view.dataset.k!==k){view.src="style-"+k+".html";view.dataset.k=k}view.hidden=false;home.hidden=true}
+  else{view.hidden=true;home.hidden=false}
+  scrollTo(0,0);
+}
+btns.forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.v;try{history.replaceState(null,"",k?"#"+k:"#")}catch(e){}show(k)}));
+document.getElementById("grid").addEventListener("click",e=>{const a=e.target.closest("a.c");if(!a)return;e.preventDefault();const k=a.dataset.k;try{history.replaceState(null,"","#"+k)}catch(e){}show(k)});
+const h=location.hash.slice(1);show(["a","b","c"].includes(h)?h:"");
 }
 </script>
 </body>
