@@ -142,6 +142,7 @@ function go(dir){
 }
 function render(){
   const l=PF.lang();
+  document.getElementById("j-skip").textContent=l==="fr"?"Passer l'animation ↓":"Skip the animation ↓";
   hint.textContent=l==="fr"?"Faites défiler : le signal traverse la carte et s'arrête sur chaque projet.":"Scroll: the signal runs across the board and stops at each project.";
   sec.querySelector('[data-j="-1"]').setAttribute("aria-label",l==="fr"?"Projet précédent":"Previous project");
   sec.querySelector('[data-j="1"]').setAttribute("aria-label",l==="fr"?"Projet suivant":"Next project");

@@ -23,17 +23,30 @@ section{position:relative}
 /* accueil */
 .hero{min-height:100svh;padding:96px max(5vw,16px) 40px;display:grid;grid-template-rows:1fr auto;max-width:1440px;margin:0 auto}
 .stage{position:relative;display:grid;place-items:center}
-.big{font-size:clamp(68px,13.5vw,220px);transform:rotate(-7deg);text-align:left;justify-self:start;margin-left:2%;position:relative;z-index:1;line-height:.84}
-.big span{display:block;animation:up 1s cubic-bezier(.2,.7,.2,1) both}.big span+span{animation-delay:.12s;margin-left:.4em}
+.big{font-size:clamp(68px,13.5vw,220px);transform:rotate(-7deg);text-align:left;justify-self:start;margin-left:2%;position:relative;z-index:1;line-height:1}
+.big span{display:block;animation:up 1s cubic-bezier(.2,.7,.2,1) both}.big span+span{animation-delay:.12s;margin-left:.4em;margin-top:.06em}
 @keyframes up{from{transform:translateY(40%);opacity:0}}
 .me{position:absolute;z-index:2;width:clamp(140px,17vw,250px);top:4%;right:6%;margin:0;transform:rotate(8deg);animation:me 1.2s .2s cubic-bezier(.2,.7,.2,1) both}
 .me img{display:block;border-radius:6px;filter:grayscale(1) contrast(1.05);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transition:filter .6s}
 .me:hover img{filter:none}
 @keyframes me{from{transform:rotate(20deg) translateY(60px);opacity:0}}
-.pill{position:absolute;z-index:2;right:24%;bottom:2%;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 20px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;max-width:min(420px,80%);transform:rotate(-3deg)}
+.pill{position:absolute;z-index:2;right:2%;bottom:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 20px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;max-width:min(420px,80%);transform:rotate(-3deg)}
 .pill i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);animation:ping 2s infinite}
 @keyframes ping{50%{opacity:.25}}
-.hfoot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:24px;border-top:1px solid var(--line)}
+.hfoot{display:block;padding-top:24px;border-top:1px solid var(--line)}
+.chainsvg{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.4vw,28px)}
+.chainsvg svg{display:block;width:100%;height:auto}
+.chainsvg .v{display:none}
+.chainsvg .trace{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s .3s cubic-bezier(.6,0,.2,1) forwards}
+.chainsvg .blk rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.chainsvg .blk g rect{fill:var(--accent);stroke:none}
+.chainsvg .blk text{fill:var(--ink);font:500 17px "Inter Tight",sans-serif}
+.chainsvg .blk .sub{fill:var(--muted);font-size:13px;font-weight:400}
+.chainsvg .blk{opacity:0;animation:fade .7s forwards}
+.chainsvg .pulse{fill:var(--warm);opacity:0;animation:fade .3s 2.3s forwards}
+.chainsvg .wave{fill:none;stroke:var(--warm);stroke-width:2}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+
 .hfoot .role{font-size:clamp(22px,2.4vw,30px);font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
 .hfoot p{margin:0 0 18px;max-width:58ch;color:var(--muted)}
 .hfoot .chain li{background:var(--panel)}
@@ -144,6 +157,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 .j-nav{position:absolute;left:max(5vw,16px);top:84px;display:flex;align-items:center;gap:10px;color:#9c9890;font-size:14px}
 .j-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #3a3a3a;background:#0b0b0b;color:#f1eee8;font-size:18px;cursor:pointer}
 .j-nav button:disabled{opacity:.3;cursor:default}
+.j-skip{margin-left:8px;color:#d6d2ca;font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #3a3a3a;border-radius:999px;text-decoration:none;background:#0b0b0b}.j-skip:hover{border-color:var(--accent)}
 @media(max-width:760px){
   .j-card{left:12px;right:12px;width:auto;top:auto;bottom:14px;transform:translateY(30px) scale(.95)}
   .j-card.show{transform:none}
@@ -208,8 +222,30 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   <div class="hfoot">
     <div><p class="role" data-t="role"></p><p data-t="intro"></p>
       <div class="cta"><a class="btn primary" href="#projets" data-t="cta_projects"></a><a class="btn" href="#contact" data-t="cta_contact"></a></div></div>
-    <div><ol class="chain" id="chain"></ol><p class="caption" data-t="caption"></p></div>
   </div>
+  <div class="chainsvg" aria-hidden="true">
+    <svg class="h" viewBox="0 0 1000 170">
+      <path class="wave" d="M8 85 q10 -30 20 0 t20 0 t20 0 t20 0"/>
+      <path class="trace" d="M92 85 H168 M330 85 H410 M572 85 H652 M814 85 H900"/>
+      <circle class="pulse" r="5"><animateMotion dur="3.4s" begin="2.4s" repeatCount="indefinite" path="M92 85 H900" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>
+      <g class="blk" style="animation-delay:.3s"><rect x="100" y="45" width="68" height="80" rx="10"/><circle cx="134" cy="85" r="14" style="fill:none;stroke:var(--accent);stroke-width:2"/></g>
+      <g class="blk" style="animation-delay:.6s"><rect x="168" y="40" width="162" height="90" rx="12"/><text x="249" y="80" text-anchor="middle" data-t="c1"></text><text class="sub" x="249" y="102" text-anchor="middle" data-t="c1s"></text></g>
+      <g class="blk" style="animation-delay:.9s"><rect x="410" y="40" width="162" height="90" rx="12"/><text x="491" y="80" text-anchor="middle" data-t="c2"></text><text class="sub" x="491" y="102" text-anchor="middle" data-t="c2s"></text></g>
+      <g class="blk" style="animation-delay:1.2s"><rect x="652" y="40" width="162" height="90" rx="12"/><text x="733" y="80" text-anchor="middle" data-t="c3"></text><text class="sub" x="733" y="102" text-anchor="middle" data-t="c3s"></text></g>
+      <g class="blk" style="animation-delay:1.5s"><rect x="900" y="45" width="92" height="80" rx="10"/><g style="fill:var(--accent)"><rect x="916" y="98" width="12" height="10"/><rect x="932" y="88" width="12" height="20"/><rect x="948" y="78" width="12" height="30"/><rect x="964" y="66" width="12" height="42" style="fill:var(--warm)"/></g></g>
+      
+    </svg>
+    <svg class="v" viewBox="0 0 300 470">
+      <path class="trace" d="M150 0 V470"/>
+      <circle class="pulse" r="5"><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M150 0 V470"/></circle>
+      <g class="blk" style="animation-delay:.3s"><rect x="40" y="20" width="220" height="80" rx="12"/><text x="150" y="56" text-anchor="middle" data-t="c1"></text><text class="sub" x="150" y="78" text-anchor="middle" data-t="c1s"></text></g>
+      <g class="blk" style="animation-delay:.6s"><rect x="40" y="140" width="220" height="80" rx="12"/><text x="150" y="176" text-anchor="middle" data-t="c2"></text><text class="sub" x="150" y="198" text-anchor="middle" data-t="c2s"></text></g>
+      <g class="blk" style="animation-delay:.9s"><rect x="40" y="260" width="220" height="80" rx="12"/><text x="150" y="296" text-anchor="middle" data-t="c3"></text><text class="sub" x="150" y="318" text-anchor="middle" data-t="c3s"></text></g>
+      <g class="blk" style="animation-delay:1.2s"><rect x="90" y="380" width="120" height="64" rx="10"/><g style="fill:var(--accent)"><rect x="110" y="424" width="14" height="10"/><rect x="130" y="414" width="14" height="20"/><rect x="150" y="404" width="14" height="30"/><rect x="170" y="394" width="14" height="40" style="fill:var(--warm)"/></g></g>
+      
+    </svg>
+  </div>
+  <p class="caption" data-t="caption"></p>
 </section>
 
 <section class="about" id="apropos"><div class="wrap">
@@ -225,7 +261,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
       <div class="j-view" id="j-view"><svg id="board" aria-hidden="true"></svg></div>
       <p class="j-hint" id="j-hint"></p>
       <article class="j-card" id="j-card" aria-live="polite"></article>
-      <div class="j-nav"><button type="button" data-j="-1">←</button><span id="j-count"></span><button type="button" data-j="1">→</button></div>
+      <div class="j-nav"><button type="button" data-j="-1">←</button><span id="j-count"></span><button type="button" data-j="1">→</button><a class="j-skip" href="#parcours" id="j-skip"></a></div>
     </div>
   </div>
   <div class="wrap after"><h3 data-t="nav_projects"></h3><ul class="plist" id="plist"></ul></div>
@@ -262,5 +298,6 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <script src="propositions/core.js"></script>
 <script src="propositions/board.js"></script>
 <script src="propositions/shelf.js"></script>
+<script src="propositions/fast.js"></script>
 </body>
 </html>
