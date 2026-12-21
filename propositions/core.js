@@ -148,3 +148,6 @@ if(RM)document.querySelectorAll("animateMotion").forEach(a=>a.remove());
 window.PF={esc,openProject,RM,hooks,lang:()=>lang,refresh:onScroll};
 setupSpiral();render();onScroll();
 }
+
+/* téléphone : toucher le portrait le met en couleur */
+document.querySelector(".me")?.addEventListener("click",e=>e.currentTarget.classList.toggle("on"));

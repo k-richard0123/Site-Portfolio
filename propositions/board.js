@@ -106,10 +106,12 @@ const cardHTML=k=>{const p=PROJECTS[k],l=PF.lang(),c=p[l],t=T[l],tags=(l==="en"&
    <button class="btn primary" type="button" data-open="${esc(p.id)}">${esc(t.details)}</button></div>`};
 
 let cur={d:0,x:0,y:0,s:1},tgt={d:0},shown=-2,raf=0,first=true;
+const CARD_H=330;
 function camera(){
   const w=view.clientWidth,h=view.clientHeight,mob=w<760;
   const s=mob?Math.max(.34,w/760):Math.min(1.1,Math.max(.45,w/1500));
-  return{s,fx:mob?w*.5:w*.34,fy:mob?h*.3:h*.5};
+  /* téléphone : la puce se place entre les boutons du haut et la fiche du bas */
+  return{s,fx:mob?w*.5:w*.34,fy:mob?Math.max(150,(130+h-CARD_H)/2):h*.5};
 }
 function frame(){
   raf=0;
