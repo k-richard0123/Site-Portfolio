@@ -5,7 +5,7 @@
 {
 const card=document.querySelector(".card-c");
 const fine=matchMedia("(hover: hover) and (pointer: fine)").matches,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(card&&fine&&!RM){
+if(card&&!RM){
 const NS="http://www.w3.org/2000/svg";
 const svg=document.createElementNS(NS,"svg");svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");svg.style.position="absolute";
 svg.innerHTML=`<filter id="venom-goo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -29,6 +29,26 @@ const S=el=>{if(!st.has(el))st.set(el,{g:0,ten:Array.from({length:NT},(_,j)=>({t
 const wake=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;m.in=true;wake()});
 card.addEventListener("pointerleave",()=>{m.in=false;wake()});
+/* téléphone : le doigt joue le rôle de la souris (la matière le suit tant qu'il touche l'écran, puis se retire),
+   et une petite démonstration se lance la première fois que la carte apparaît */
+let lift=0,demo=0;
+const touchAt=e=>{if(e.pointerType==="mouse")return;cancelAnimationFrame(demo);demo=0;const r=card.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;m.in=true;clearTimeout(lift);wake()};
+const release=e=>{if(e.pointerType==="mouse")return;clearTimeout(lift);lift=setTimeout(()=>{m.in=false;wake()},700)};
+card.addEventListener("pointerdown",touchAt);
+card.addEventListener("pointerup",release);card.addEventListener("pointercancel",release);
+if(!fine&&"IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+    const b=card.querySelector(".btn.primary");if(!b)return;
+    const t0=performance.now(),D=2600;
+    const step=now=>{const u=(now-t0)/D;if(u>=1){demo=0;m.in=false;wake();return}
+      const cr=card.getBoundingClientRect(),br=b.getBoundingClientRect();
+      /* le point s'approche du bouton « M'écrire », tourne un peu autour, puis s'éloigne */
+      const bx=br.left-cr.left+br.width/2,by=br.top-cr.top+br.height/2,ang=u*Math.PI*2.2;
+      const rad=40+Math.abs(Math.sin(u*Math.PI))*-30+(u<.2?(1-u/.2)*160:0)+(u>.8?(u-.8)/.2*200:0);
+      m.x=bx+Math.cos(ang)*rad*1.6;m.y=by+Math.sin(ang)*rad*.6;m.in=true;wake();demo=requestAnimationFrame(step)};
+    demo=requestAnimationFrame(step)},{threshold:.6});
+  io.observe(card);
+}
 addEventListener("resize",()=>{size();wake()});size();
 
 const blob=(x,y,r)=>{if(r<.3)return;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
